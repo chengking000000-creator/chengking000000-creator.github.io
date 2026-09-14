@@ -1,0 +1,583 @@
+.ylt-demo-workbench-approval {
+  --blue: #2d73fb; --text: #1d2129; --secondary: #4e5969; --muted: #86909c; --line: #e5e6eb;
+  --floating-divider: #e5e6eb; --floating-radius: 6px;
+  /* Shell 布局参数：仅服务于 Full / Showcase 模式切换，不做全面 Token 化 */
+  --shell-header-h: 56px; --shell-sidebar-w: 200px; --shell-main-w: 928px; --shell-rail-w: 284px; --shell-rail-gap: 14px;
+  background: #f4f5f7; color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; min-width: 1440px;
+}
+.ylt-demo-workbench-approval * { box-sizing: border-box; }
+.ylt-demo-workbench-approval button, .ylt-demo-workbench-approval input { font: inherit; }
+.ylt-demo-workbench-approval button { border: 0; background: transparent; color: inherit; }
+.ylt-demo-workbench-approval .ylt-shell { position: relative; width: 1440px; min-height: 1446px; margin: 0 auto; background: #f4f5f7; overflow: hidden; }
+.ylt-demo-workbench-approval .ylt-topbar { height: 56px; background: #fff; display: flex; align-items: center; padding: 0 16px; box-shadow: 0 2px 8px rgb(0 0 0 / 8%); position: relative; z-index: 3; }
+.ylt-demo-workbench-approval .ylt-brand { display: flex; gap: 8px; align-items: center; font-size: 18px; font-weight: 500; letter-spacing: -.3px; }
+.ylt-demo-workbench-approval .ylt-logo { color: #2d73fb; font-size: 24px; transform: rotate(30deg); display: inline-block; }
+.ylt-demo-workbench-approval .ylt-industry { height: 32px; margin-left: 20px; padding: 0 12px; background: #f2f3f5; border-radius: 3px; color: #4e5969; font-size: 14px; }
+.ylt-demo-workbench-approval .ylt-top-actions { margin-left: auto; display: flex; align-items: center; gap: 16px; color: #4e5969; }
+.ylt-demo-workbench-approval .ylt-top-actions label { width: 200px; height: 32px; border: 1px solid #e5e6eb; border-radius: 3px; display: flex; align-items: center; padding: 0 10px; gap: 6px; font-size: 21px; }
+.ylt-demo-workbench-approval .ylt-top-actions input { width: 150px; border: 0; outline: 0; font-size: 14px; }
+.ylt-demo-workbench-approval .ylt-top-actions > button { font-size: 20px; }
+.ylt-demo-workbench-approval .ylt-top-actions > i { height: 16px; width: 1px; background: #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-user { display: flex; gap: 7px; align-items: center; font-size: 12px; padding: 0; }
+.ylt-demo-workbench-approval .ylt-user img { width: 34px; height: 34px; object-fit: cover; object-position: center; border-radius: 50%; }
+.ylt-demo-workbench-approval .ylt-user span { text-align: left; color: #1d2129; font-size: 14px; }.ylt-demo-workbench-approval .ylt-user small { display: block; color: #2d73fb; font-size: 10px; margin-top: 2px; }
+.ylt-demo-workbench-approval .ylt-sidebar { position: absolute; top: 56px; bottom: 0; left: 0; width: 200px; background: #f7f8fa; padding-top: 9px; border-right: 1px solid #f0f1f3; }
+.ylt-demo-workbench-approval .ylt-nav-group { margin-bottom: 0; }.ylt-demo-workbench-approval .ylt-nav-group h3 { color: #4e5969; margin: 14px 22px 7px; font-size: 14px; font-weight: 500; line-height: 22px; }
+.ylt-demo-workbench-approval .ylt-nav-item { display: flex; align-items: center; width: 168px; height: 50px; margin: 0 16px; padding: 0 6px; gap: 8px; border-radius: 3px; font-size: 15px; text-align: left; }.ylt-demo-workbench-approval .ylt-nav-item img { width: 20px; height: 20px; }.ylt-demo-workbench-approval .ylt-nav-item b { margin-left: auto; font-size: 15px; font-weight: 400; }.ylt-demo-workbench-approval .ylt-nav-item.active { height: 40px; margin-top: 5px; margin-bottom: 5px; background: #e6ecfa; color: var(--blue); }
+.ylt-demo-workbench-approval .ylt-subnav { display: block; }.ylt-demo-workbench-approval .ylt-subnav button { display: block; width: 168px; height: 40px; margin: 0 16px; padding-left: 34px; border-radius: 3px; color: #494a4c; text-align: left; font-size: 14px; }
+.ylt-demo-workbench-approval .ylt-collapse { position: absolute; bottom: 8px; left: 0; height: 40px; width: 200px; border-top: 1px solid #e5e6eb; color: #4e5969; text-align: right; padding-right: 24px; }
+.ylt-demo-workbench-approval .ylt-main { width: 928px; margin-left: 200px; padding: 14px 0 14px; }.ylt-demo-workbench-approval .ylt-panel { background: #fff; border-radius: 6px; }.ylt-demo-workbench-approval .ylt-hero { min-height: 678px; overflow: hidden; padding: 16px; background: #fff; }.ylt-demo-workbench-approval .ylt-hero::before { content: ""; position: absolute; }
+.ylt-demo-workbench-approval .ylt-section-title, .ylt-demo-workbench-approval .ylt-panel > header, .ylt-demo-workbench-approval .ylt-subsection-title { display: flex; align-items: center; justify-content: space-between; }.ylt-demo-workbench-approval h1, .ylt-demo-workbench-approval h2 { margin: 0; font-weight: 600; }.ylt-demo-workbench-approval h1 { font-size: 20px; line-height: 28px; }.ylt-demo-workbench-approval h2 { font-size: 16px; line-height: 24px; }.ylt-demo-workbench-approval .ylt-section-title { height: 28px; }.ylt-demo-workbench-approval .ylt-section-title time { color: var(--muted); font-size: 13px; margin-left: auto; }.ylt-demo-workbench-approval .ylt-fullscreen { margin-left: 16px; height: 28px; padding: 0 12px; color: #4e5969; font-size: 14px; background: rgb(255 255 255 / 78%); }
+.ylt-demo-workbench-approval .ylt-stage-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 20px; }.ylt-demo-workbench-approval .ylt-stage-card { min-height: 88px; border: 1px solid color-mix(in srgb, var(--stage) 28%, white); background: color-mix(in srgb, var(--stage) 5%, white); border-radius: 4px; display: flex; align-items: center; padding: 16px 18px; gap: 12px; position: relative; overflow: hidden; }.ylt-demo-workbench-approval .ylt-stage-card::after { content: ""; width: 73px; height: 73px; position: absolute; left: -36px; top: -33px; border-radius: 50%; background: color-mix(in srgb, var(--stage) 9%, transparent); }.ylt-demo-workbench-approval .ylt-stage-icon { width: 52px; height: 52px; border-radius: 8px; background: color-mix(in srgb, var(--stage) 88%, white); box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--stage) 36%, white); color: white; display: grid; place-items: center; font-size: 25px; font-weight: 700; }.ylt-demo-workbench-approval .ylt-stage-card strong { display: block; font-size: 16px; font-weight: 500; }.ylt-demo-workbench-approval .ylt-stage-card p { margin: 2px 0 0; font-size: 24px; color: var(--stage); line-height: 28px; }.ylt-demo-workbench-approval .ylt-stage-card p span { font-size: 14px; margin-left: 3px; }
+.ylt-demo-workbench-approval .ylt-subsection-title { margin-top: 20px; height: 24px; }.ylt-demo-workbench-approval .ylt-subsection-title button, .ylt-demo-workbench-approval .ylt-panel > header > button { color: #4e5969; font-size: 13px; }.ylt-demo-workbench-approval .ylt-project-lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }.ylt-demo-workbench-approval .ylt-project-list { height: 454px; padding: 16px; border-radius: 4px; border: 1px solid #d9e6ff; background: linear-gradient(180deg, #f8fbff 0%, #fff 100%); }.ylt-demo-workbench-approval .ylt-project-list.orange { border-color: #ffe1bf; background: linear-gradient(180deg, #fffaf4 0%, #fff 100%); }.ylt-demo-workbench-approval .ylt-project-list.red { border-color: #ffe5e5; background: linear-gradient(180deg, #fff9f9 0%, #fff 100%); }.ylt-demo-workbench-approval .ylt-project-list header { display: flex; justify-content: space-between; align-items: center; }.ylt-demo-workbench-approval .ylt-project-list strong { font-size: 14px; color: #596f97; }.ylt-demo-workbench-approval .ylt-project-list.orange strong { color: #816b52; }.ylt-demo-workbench-approval .ylt-project-list.red strong { color: #836d6d; }.ylt-demo-workbench-approval .ylt-project-list em { font-size: 13px; font-style: normal; color: #2d73fb; background: #e8f1ff; padding: 1px 6px; border-radius: 9px; margin-left: 8px; }.ylt-demo-workbench-approval .ylt-project-list.orange em { color: #ff8c32; background: #fff0df; }.ylt-demo-workbench-approval .ylt-project-list.red em { color: #f4514b; background: #ffe5e4; }.ylt-demo-workbench-approval .ylt-list-rows { margin-top: 16px; }.ylt-demo-workbench-approval .ylt-project-row { padding: 0 0 10px; margin-bottom: 15px; border-bottom: 1px solid #f1f2f4; }.ylt-demo-workbench-approval .ylt-project-row > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 4px; }.ylt-demo-workbench-approval .ylt-project-row p { margin: 0; width: 170px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; line-height: 22px; }.ylt-demo-workbench-approval .ylt-tag { color: #2d73fb; background: #e8f1ff; padding: 0 6px; line-height: 22px; font-size: 13px; white-space: nowrap; border-radius: 2px; }.ylt-demo-workbench-approval .orange .ylt-tag { color: #ff7d21; background: #fff1e6; }.ylt-demo-workbench-approval .red .ylt-tag { color: #f52d2d; background: #ffe8e8; }.ylt-demo-workbench-approval .ylt-project-row > div:last-child { display: flex; align-items: center; margin-top: 6px; font-size: 12px; color: #4e5969; white-space: nowrap; }.ylt-demo-workbench-approval .ylt-project-row i { width: 1px; height: 10px; background: #e5e6eb; margin: 0 8px; }.ylt-demo-workbench-approval .ylt-project-row time { color: var(--muted); margin-left: auto; font-size: 13px; }
+.ylt-demo-workbench-approval .ylt-chart-grid { display: grid; grid-template-columns: 456px 456px; gap: 16px; margin-top: 14px; }.ylt-demo-workbench-approval .ylt-chart-grid > article { height: 300px; padding: 16px; }.ylt-demo-workbench-approval .ylt-trend > header { height: 28px; }.ylt-demo-workbench-approval .ylt-tabs { display: flex; background: #f5f6f8; border-radius: 3px; padding: 2px; }.ylt-demo-workbench-approval .ylt-tabs button { min-width: 64px; height: 24px; font-size: 13px; color: #4e5969; }.ylt-demo-workbench-approval .ylt-tabs button.active { background: #fff; color: #1d2129; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); }.ylt-demo-workbench-approval .ylt-legend { display: flex; gap: 18px; margin-top: 12px; color: #4e5969; font-size: 12px; }.ylt-demo-workbench-approval .ylt-legend span::before { content: ""; width: 8px; height: 3px; display: inline-block; background: #2d73fb; vertical-align: middle; margin-right: 5px; }.ylt-demo-workbench-approval .ylt-legend .blocked::before { background: #ff7d00; }.ylt-demo-workbench-approval .ylt-line-chart { height: 208px; margin-top: 6px; }
+.ylt-demo-workbench-approval .ylt-status > header time { color: var(--muted); font-size: 13px; }.ylt-demo-workbench-approval .ylt-status-body { display: flex; margin-top: 22px; height: 210px; }.ylt-demo-workbench-approval .ylt-status-total { width: 220px; background: #fafbfc; padding: 18px 16px; }.ylt-demo-workbench-approval .ylt-status-total p { margin: 0 0 14px; color: #4e5969; font-size: 14px; }.ylt-demo-workbench-approval .ylt-status-total p b { color: #1d2129; font-size: 30px; margin: 0 4px; }.ylt-demo-workbench-approval .ylt-status-total ul { list-style: none; margin: 0; padding: 0; }.ylt-demo-workbench-approval .ylt-status-total li { display: grid; grid-template-columns: 1fr 32px 34px; align-items: center; height: 32px; font-size: 13px; color: #4e5969; }.ylt-demo-workbench-approval .ylt-status-total li span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); display: inline-block; margin-right: 8px; }.ylt-demo-workbench-approval .ylt-status-total b { font-weight: 500; color: #4e5969; }.ylt-demo-workbench-approval .ylt-status-total em { font-style: normal; color: #1d2129; }.ylt-demo-workbench-approval .ylt-donut { flex: 1; display: grid; place-items: center; }
+.ylt-demo-workbench-approval .ylt-records { margin-top: 14px; padding: 16px; min-height: 358px; }.ylt-demo-workbench-approval .ylt-records > header { height: 24px; margin-bottom: 16px; }.ylt-demo-workbench-approval table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #e5e6eb; border-radius: 3px; overflow: hidden; font-size: 14px; }.ylt-demo-workbench-approval th { height: 40px; background: #f2f3f5; color: #4e5969; text-align: left; padding: 0 16px; font-weight: 500; }.ylt-demo-workbench-approval td { height: 40px; border-top: 1px solid #e5e6eb; padding: 0 16px; color: #1d2129; }.ylt-demo-workbench-approval td:nth-child(1) { width: 200px; }.ylt-demo-workbench-approval td:nth-child(2) { width: 230px; }.ylt-demo-workbench-approval td:nth-child(3) { width: 160px; }.ylt-demo-workbench-approval td:nth-child(4) { width: 115px; }.ylt-demo-workbench-approval td:last-child button { color: #2d73fb; }.ylt-demo-workbench-approval .ylt-result { padding: 3px 9px; border-radius: 2px; font-size: 13px; }.ylt-demo-workbench-approval .ylt-result.orange { color: #ff8a1d; background: #fff4e5; }.ylt-demo-workbench-approval .ylt-result.green { color: #14b87a; background: #e6fbf1; }.ylt-demo-workbench-approval .ylt-result.blue { color: #2d73fb; background: #e8f1ff; }.ylt-demo-workbench-approval .ylt-records footer { height: 44px; display: flex; align-items: end; color: #86909c; font-size: 14px; }.ylt-demo-workbench-approval .ylt-pagination { margin-left: auto; display: flex; gap: 8px; align-items: center; }.ylt-demo-workbench-approval .ylt-pagination button { height: 28px; min-width: 28px; border: 1px solid #e5e6eb; color: #4e5969; }.ylt-demo-workbench-approval .ylt-pagination button.active { border-color: #2d73fb; color: #2d73fb; }.ylt-demo-workbench-approval .ylt-pagination > span { height: 28px; padding: 4px 10px; border: 1px solid #e5e6eb; color: #4e5969; }.ylt-demo-workbench-approval .ylt-pagination label { color: #4e5969; }.ylt-demo-workbench-approval .ylt-pagination input { width: 48px; height: 28px; border: 1px solid #e5e6eb; text-align: center; outline: 0; }
+.ylt-demo-workbench-approval .ylt-rail { position: absolute; top: 70px; left: 1142px; width: 284px; }.ylt-demo-workbench-approval .ylt-rail .ylt-panel { margin-bottom: 14px; padding: 16px; }.ylt-demo-workbench-approval .ylt-rail .ylt-panel > header { height: 24px; }.ylt-demo-workbench-approval .ylt-view-list { margin-top: 16px; }.ylt-demo-workbench-approval .ylt-view-list button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 40px; padding: 0 12px; background: #f6f7f9; margin-bottom: 12px; font-size: 14px; }.ylt-demo-workbench-approval .ylt-view-list button span:first-child::first-letter { color: #2d73fb; }.ylt-demo-workbench-approval .ylt-view-list b { font-weight: 500; }.ylt-demo-workbench-approval .ylt-quick { height: 148px; }.ylt-demo-workbench-approval .ylt-quick > div { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; }.ylt-demo-workbench-approval .ylt-quick > div button { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }.ylt-demo-workbench-approval .ylt-quick i { width: 36px; height: 36px; background: #f1f6ff; color: #2d73fb; display: grid; place-items: center; border-radius: 3px; font-style: normal; font-size: 20px; }.ylt-demo-workbench-approval .ylt-dynamic { min-height: 340px; }.ylt-demo-workbench-approval .ylt-dynamic > button { width: 100%; display: grid; grid-template-columns: 8px 1fr auto; gap: 7px; text-align: left; padding: 14px 0; border-bottom: 1px solid #f1f2f4; }.ylt-demo-workbench-approval .ylt-dynamic > button > i { width: 8px; height: 8px; background: var(--dot); border-radius: 50%; margin-top: 7px; }.ylt-demo-workbench-approval .ylt-dynamic b { display: block; font-size: 14px; font-weight: 500; line-height: 22px; }.ylt-demo-workbench-approval .ylt-dynamic small { display: block; color: #86909c; font-size: 12px; margin-top: 3px; }.ylt-demo-workbench-approval .ylt-dynamic time { color: #86909c; font-size: 12px; white-space: nowrap; margin-top: 29px; }
+.ylt-demo-workbench-approval .ylt-line-chart svg { width: 100%; height: 100%; overflow: visible; }.ylt-demo-workbench-approval .ylt-grid line { stroke: #e5e6eb; stroke-dasharray: 3 3; }.ylt-demo-workbench-approval .ylt-grid text, .ylt-demo-workbench-approval .ylt-x-label { fill: #86909c; font-size: 11px; font-family: inherit; }.ylt-demo-workbench-approval .ylt-x-label { text-anchor: middle; }.ylt-demo-workbench-approval .ylt-series { fill: none; stroke-width: 2px; }.ylt-demo-workbench-approval .ylt-series.completed { stroke: #2d73fb; }.ylt-demo-workbench-approval .ylt-series.blocked { stroke: #ff7d00; }.ylt-demo-workbench-approval .ylt-donut-ring { width: 154px; height: 154px; border-radius: 50%; padding: 34px; transform: rotate(-90deg); }.ylt-demo-workbench-approval .ylt-donut-ring > div { width: 100%; height: 100%; background: #fff; border-radius: 50%; }
+.ylt-demo-workbench-approval .ylt-point { opacity: 0; cursor: crosshair; }.ylt-demo-workbench-approval .ylt-point:hover { opacity: 1; fill: #fff; stroke-width: 3px; }.ylt-demo-workbench-approval .ylt-point.completed:hover { stroke: #2d73fb; }.ylt-demo-workbench-approval .ylt-point.blocked:hover { stroke: #ff7d00; }.ylt-demo-workbench-approval .ylt-tooltip { position: fixed; z-index: 20; min-width: 164px; padding: 12px 14px; color: #4e5969; background: #fff; border: 1px solid #f0f1f3; border-radius: 4px; box-shadow: 0 4px 14px rgb(0 0 0 / 12%); font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; }.ylt-demo-workbench-approval .ylt-tooltip.visible { opacity: 1; transform: translateY(0); }.ylt-demo-workbench-approval .ylt-tooltip b, .ylt-demo-workbench-approval .ylt-tooltip span { display: block; line-height: 22px; }.ylt-demo-workbench-approval .ylt-tooltip b { color: #1d2129; font-size: 13px; }.ylt-demo-workbench-approval .ylt-tooltip i { width: 7px; height: 7px; display: inline-block; margin-right: 6px; background: #2d73fb; }.ylt-demo-workbench-approval .ylt-tooltip i.orange { background: #ff7d00; }
+.ylt-demo-viewport { width: 100%; overflow: hidden; }.ylt-demo-workbench-approval { min-width: 0; width: 100%; }.ylt-demo-workbench-approval .ylt-logo { width: 26px; height: 26px; display: block; transform: none; }.ylt-demo-workbench-approval .ylt-top-actions label img { width: 18px; height: 18px; }.ylt-demo-workbench-approval .ylt-top-actions > button > img { width: 22px; height: 22px; display: block; }.ylt-demo-workbench-approval .ylt-stage-icon { background: transparent; box-shadow: none; }.ylt-demo-workbench-approval .ylt-stage-icon img { width: 52px; height: 52px; display: block; }.ylt-demo-workbench-approval .ylt-quick i { background: transparent; }.ylt-demo-workbench-approval .ylt-quick i img { width: 36px; height: 36px; display: block; }
+.ylt-demo-workbench-approval .ylt-nav-item:hover, .ylt-demo-workbench-approval .ylt-subnav button:hover { background: #f0f4ff; color: #2d73fb; cursor: pointer; }.ylt-demo-workbench-approval .ylt-nav-item:active, .ylt-demo-workbench-approval .ylt-rail button:active { background: #e6ecfa; }.ylt-demo-workbench-approval .ylt-nav-item.closed b { transform: rotate(-90deg); }.ylt-demo-workbench-approval .ylt-subnav.collapsed { display: none; }.ylt-demo-workbench-approval .ylt-stage-card:hover { border-color: var(--stage); background: color-mix(in srgb, var(--stage) 8%, white); cursor: default; }.ylt-demo-workbench-approval .ylt-project-row:hover { margin-left: -6px; margin-right: -6px; padding: 4px 6px 10px; margin-top: -4px; background: rgb(45 115 251 / 4%); border-radius: 3px; cursor: default; }.ylt-demo-workbench-approval .ylt-records tbody tr:hover { background: #f7faff; }.ylt-demo-workbench-approval .ylt-view-list button:hover, .ylt-demo-workbench-approval .ylt-quick button:hover, .ylt-demo-workbench-approval .ylt-dynamic > button:hover { background: #f6f9ff; cursor: pointer; }.ylt-demo-workbench-approval .ylt-status-total li:hover { background: #f2f6ff; cursor: crosshair; }.ylt-demo-workbench-approval .ylt-donut:hover { cursor: crosshair; }.ylt-demo-workbench-approval .ylt-fullscreen:hover { color: #2d73fb; background: #f2f6ff; cursor: pointer; }
+
+/* Exact-size Figma asset bindings and 1440px canvas geometry. */
+.ylt-demo-workbench-approval .ylt-stage-row { gap: 16px; }
+.ylt-demo-workbench-approval .ylt-chart-grid { grid-template-columns: 457px 457px; gap: 14px; }
+.ylt-demo-workbench-approval .ylt-records { height: 356px; min-height: 0; }
+.ylt-demo-workbench-approval .ylt-more-arrow { width: 12px; height: 12px; margin-left: 2px; vertical-align: -2px; }
+.ylt-demo-workbench-approval .ylt-caret { width: 12px; height: 12px; display: inline-block; vertical-align: -2px; }
+.ylt-demo-workbench-approval .ylt-nav-item b { margin-left: auto; display: flex; align-items: center; }
+.ylt-demo-workbench-approval .ylt-nav-item b img { width: 12px; height: 12px; }
+.ylt-demo-workbench-approval .ylt-industry { display: inline-flex; align-items: center; gap: 6px; }
+.ylt-demo-workbench-approval .ylt-industry > img:first-child { width: 16px; height: 16px; }
+.ylt-demo-workbench-approval .ylt-user > img:first-child { width: 26px; height: 26px; border-radius: 50%; }
+.ylt-demo-workbench-approval .ylt-user .ylt-caret { margin-left: 5px; }
+.ylt-demo-workbench-approval .ylt-collapse { display: grid; place-items: center; }
+.ylt-demo-workbench-approval .ylt-collapse img { width: 16px; height: 16px; }
+.ylt-demo-workbench-approval .ylt-fullscreen { display: inline-flex; align-items: center; gap: 5px; }
+.ylt-demo-workbench-approval .ylt-fullscreen img { width: 14px; height: 14px; }
+.ylt-demo-workbench-approval .ylt-th-caret { width: 12px; height: 12px; vertical-align: -2px; }
+.ylt-demo-workbench-approval .ylt-pagination button img { width: 14px; height: 14px; display: block; margin: auto; }
+.ylt-demo-workbench-approval .ylt-pagination > span { display: inline-flex; align-items: center; gap: 2px; }
+.ylt-demo-workbench-approval .ylt-view-list button span, .ylt-demo-workbench-approval .ylt-view-list button b { display: inline-flex; align-items: center; gap: 7px; }
+.ylt-demo-workbench-approval .ylt-view-list button span img { width: 16px; height: 16px; }
+.ylt-demo-workbench-approval .ylt-view-list b .ylt-caret { width: 10px; height: 10px; }
+
+/* Figma stage-card assets: retain the DOM card while using the exported visual backgrounds and glyphs. */
+.ylt-demo-workbench-approval .ylt-stage-card { border: 0; background: transparent; }
+.ylt-demo-workbench-approval .ylt-stage-card::after { display: none; }
+.ylt-demo-workbench-approval .ylt-stage-background { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.ylt-demo-workbench-approval .ylt-stage-card > :not(.ylt-stage-background) { position: relative; z-index: 1; }
+.ylt-demo-workbench-approval .ylt-stage-icon { background: linear-gradient(180deg, color-mix(in srgb, var(--stage) 20%, transparent), color-mix(in srgb, var(--stage) 20%, transparent)); box-shadow: none; border-radius: 6px; }
+.ylt-demo-workbench-approval .ylt-stage-icon::before { content: ""; position: absolute; inset: 6px; border-radius: 4px; background: linear-gradient(180deg, var(--stage), color-mix(in srgb, var(--stage) 72%, white)); }
+.ylt-demo-workbench-approval .ylt-stage-icon img { position: relative; z-index: 1; width: 27px; height: 27px; }
+.ylt-demo-workbench-approval .ylt-hero { position: relative; }
+.ylt-demo-workbench-approval .ylt-hero-background { position: absolute; inset: 0 0 auto; height: 216px; overflow: hidden; border-radius: 6px 6px 0 0; pointer-events: none; }
+.ylt-demo-workbench-approval .ylt-hero-texture-wide { position: absolute; inset: -679px -420px -11px 0; width: auto; height: auto; max-width: none; object-fit: cover; }
+.ylt-demo-workbench-approval .ylt-hero-texture-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ylt-demo-workbench-approval .ylt-hero > :not(.ylt-hero-background) { position: relative; z-index: 1; }
+
+/* Approved Asset Rule: no unapproved composite image or icon is rendered. */
+.ylt-demo-workbench-approval .ylt-stage-card { border: 1px solid color-mix(in srgb, var(--stage) 28%, white); background: color-mix(in srgb, var(--stage) 5%, white); }
+.ylt-demo-workbench-approval .ylt-stage-background, .ylt-demo-workbench-approval .ylt-hero-background { display: none; }
+.ylt-demo-workbench-approval .ylt-stage-icon.ylt-asset-decision-required::before { display: none; }
+.ylt-demo-workbench-approval .ylt-stage-icon.ylt-asset-decision-required { background: transparent; }
+.ylt-demo-workbench-approval .ylt-view-list .ylt-asset-decision-required { display: block; flex: 0 0 18px; width: 18px; height: 18px; }
+.ylt-demo-workbench-approval .ylt-quick .ylt-asset-decision-required { background: transparent; }
+
+/* User-configured Figma exports: decorative layers only, with DOM content retained above. */
+.ylt-demo-workbench-approval .ylt-hero-background { display: block; }
+.ylt-demo-workbench-approval .ylt-hero-decoration { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.ylt-demo-workbench-approval .ylt-stage-card { border: 0; background: transparent; }
+.ylt-demo-workbench-approval .ylt-stage-background { display: block; }
+.ylt-demo-workbench-approval .ylt-approved-stage-icon { background: transparent; }
+.ylt-demo-workbench-approval .ylt-approved-stage-icon::before { display: none; }
+.ylt-demo-workbench-approval .ylt-approved-stage-icon img { width: 52px; height: 52px; }
+.ylt-demo-workbench-approval .ylt-view-list button span img { width: 18px; height: 18px; }
+.ylt-demo-workbench-approval .ylt-quick i img { width: 20px; height: 20px; object-fit: contain; }
+
+/* 指定区域高保真核对：仅使用节点自身的最终导出，保留 DOM 文本与基础容器。 */
+.ylt-demo-workbench-approval .ylt-top-actions { gap: 10px; }
+.ylt-demo-workbench-approval .ylt-top-actions label { padding: 5px 10px; gap: 4px; }
+.ylt-demo-workbench-approval .ylt-top-actions label { margin-right: 10px; }
+.ylt-demo-workbench-approval .ylt-top-actions input { width: auto; flex: 1; }
+.ylt-demo-workbench-approval .ylt-top-actions > button:not(.ylt-user) { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; }
+.ylt-demo-workbench-approval .ylt-top-actions > button > img { width: 32px; height: 32px; display: block; }
+.ylt-demo-workbench-approval .ylt-top-actions > i { width: .5px; height: 16px; margin: 0 10px; background: #d3d4d7; }
+.ylt-demo-workbench-approval .ylt-user { gap: 8px; }
+.ylt-demo-workbench-approval .ylt-user > img:first-child { width: 34px; height: 34px; border-radius: 0; }
+.ylt-demo-workbench-approval .ylt-user .ylt-caret { width: 12px; height: 12px; margin-left: 5px; border-radius: 0; }
+.ylt-demo-workbench-approval .ylt-hero h1 { font-weight: 700; }
+.ylt-demo-workbench-approval .ylt-fullscreen { width: 98px; height: 28px; padding: 4px 12px; gap: 4px; border-radius: 3px; background: #f7f8fa; color: #1d2129; font-size: 14px; font-weight: 500; line-height: 20px; }
+.ylt-demo-workbench-approval .ylt-fullscreen img { width: 14px; height: 14px; }
+.ylt-demo-workbench-approval .ylt-stage-card:hover { border: 0; background: transparent; }
+.ylt-demo-workbench-approval .ylt-stage-icon.ylt-asset-decision-required { width: 52px; height: 52px; }
+.ylt-demo-workbench-approval .ylt-view-list button { background: #f7f8fa; }
+.ylt-demo-workbench-approval .ylt-view-list button span, .ylt-demo-workbench-approval .ylt-view-list button b { gap: 8px; }
+.ylt-demo-workbench-approval .ylt-quick i { background: #f1f6ff; }
+.ylt-demo-workbench-approval .ylt-customize-arrow { width: 14px; height: 14px; margin-left: 2px; vertical-align: -2px; }
+
+/* 五阶段图标：Figma 原始矢量图标 + 设计稿明确的 52px 基础图形底板。 */
+.ylt-demo-workbench-approval .ylt-figma-stage-icon { position: relative; width: 52px; height: 52px; border-radius: 6px; background: linear-gradient(180deg, rgb(45 115 251 / 20%), rgb(98 151 255 / 20%)); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon::before { content: ""; position: absolute; inset: 6px; border-radius: 4px; background: linear-gradient(180deg, #2d73fb, #6297ff); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon.orange { background: linear-gradient(180deg, rgb(255 149 27 / 20%), rgb(255 183 99 / 20%)); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon.orange::before { background: linear-gradient(180deg, #ff951b, #ffb763); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon.green { background: linear-gradient(180deg, rgb(21 183 118 / 20%), rgb(111 218 175 / 20%)); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon.green::before { background: linear-gradient(180deg, #15b776, #6fdaaf); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon img { position: absolute; z-index: 1; top: 50%; left: 50%; width: 27px; height: 27px; transform: translate(-50%, -50%); }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon.blue img, .ylt-demo-workbench-approval .ylt-figma-stage-icon.orange img { width: 26.918px; height: 26.918px; }
+.ylt-demo-workbench-approval .ylt-figma-stage-icon.green img { width: 24px; height: 24px; }
+
+/* 2026-09-05：依据 Figma 节点测量校正布局；仅此块负责本轮核对项。 */
+.ylt-demo-workbench-approval .ylt-sidebar { border-right: 0; }
+.ylt-demo-workbench-approval h2 { font-size: 15px; font-weight: 700; line-height: 24px; color: #121212; }
+.ylt-demo-workbench-approval .ylt-project-lists { align-items: center; }
+.ylt-demo-workbench-approval .ylt-project-list { padding: 16px; border-width: 0; box-shadow: inset 0 0 0 1px #dfeaff; }
+.ylt-demo-workbench-approval .ylt-project-list.orange { height: 450px; box-shadow: inset 0 0 0 1px #ffe8ce; }
+.ylt-demo-workbench-approval .ylt-project-list.red { height: 450px; box-shadow: inset 0 0 0 1px #ffe5e5; }
+.ylt-demo-workbench-approval .ylt-project-list header { height: 24px; }
+.ylt-demo-workbench-approval .ylt-list-rows { width: 252px; margin-top: 16px; }
+.ylt-demo-workbench-approval .ylt-project-row,
+.ylt-demo-workbench-approval .ylt-project-row:hover { position: relative; height: 50px; padding: 0; margin: 0 0 32px; border: 0; }
+.ylt-demo-workbench-approval .blue .ylt-project-row:nth-last-child(-n+2) { height: 52px; }
+.ylt-demo-workbench-approval .ylt-project-row:last-child { margin-bottom: 0; }
+.ylt-demo-workbench-approval .ylt-project-row:not(:last-child)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -16px; border-bottom: .5px solid #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-project-row > div:last-child { line-height: 22px; }
+.ylt-demo-workbench-approval .ylt-project-row p { min-width: 0; flex: 1; }
+.ylt-demo-workbench-approval .ylt-project-row .ylt-tag { flex: none; }
+.ylt-demo-workbench-approval .ylt-project-row > div:last-child > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ylt-demo-workbench-approval .ylt-project-row > div:last-child > span:first-child { flex: none; max-width: 60px; }
+.ylt-demo-workbench-approval .ylt-project-row > div:last-child > span:nth-of-type(2) { flex: 1; }
+.ylt-demo-workbench-approval .ylt-project-row time { flex: none; margin-left: 4px; }
+.ylt-demo-workbench-approval .ylt-project-row i { flex: none; }
+.ylt-demo-workbench-approval .ylt-view-list button:last-child { margin-bottom: 0; }
+.ylt-demo-workbench-approval .ylt-quick > div { grid-template-columns: repeat(3,80px); gap: 6px; }
+.ylt-demo-workbench-approval .ylt-quick > div button { padding: 10px 0; gap: 4px; line-height: 22px; border-radius: 4px; }
+.ylt-demo-workbench-approval .ylt-quick i { background: #f0f3f9; border-radius: 4px; }
+.ylt-demo-workbench-approval .ylt-dynamic { height: 340px; }
+.ylt-demo-workbench-approval .ylt-dynamic > header { margin-bottom: 16px; }
+.ylt-demo-workbench-approval .ylt-dynamic > button { position: relative; display: grid; grid-template-columns: 8px minmax(0,1fr) auto; grid-template-rows: 22px 18px; gap: 6px; padding: 0; margin-bottom: 28px; border: 0; height: 46px; }
+.ylt-demo-workbench-approval .ylt-dynamic > button > span { display: contents; }
+.ylt-demo-workbench-approval .ylt-dynamic b { grid-column: 2 / 4; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ylt-demo-workbench-approval .ylt-dynamic small { grid-column: 2; grid-row: 2; margin: 0; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ylt-demo-workbench-approval .ylt-dynamic time { grid-column: 3; grid-row: 2; margin: 0; line-height: 18px; font-size: 13px; }
+.ylt-demo-workbench-approval .ylt-dynamic > button:not(:last-child)::after { content: ""; position: absolute; bottom: -14px; left: 0; right: 0; border-bottom: .5px solid #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-dynamic > button:last-child { margin-bottom: 0; }
+.ylt-demo-workbench-approval .ylt-chart-grid > article { min-width: 0; border-radius: 4px; }
+.ylt-demo-workbench-approval .ylt-trend > header { height: 24px; }
+.ylt-demo-workbench-approval .ylt-tabs { height: 24px; }
+.ylt-demo-workbench-approval .ylt-tabs button { height: 20px; line-height: 18px; }
+.ylt-demo-workbench-approval .ylt-legend { height: 20px; margin-top: 16px; gap: 16px; line-height: 20px; white-space: nowrap; }
+.ylt-demo-workbench-approval .ylt-legend em { font-style: normal; margin-right: auto; color: #86909c; }
+.ylt-demo-workbench-approval .ylt-line-chart { height: 196px; margin-top: 12px; }
+.ylt-demo-workbench-approval .ylt-grid line:first-child { stroke-dasharray: none; }
+.ylt-demo-workbench-approval .ylt-trend-guide { stroke: #c9cdd4; stroke-width: 1; pointer-events: none; }
+.ylt-demo-workbench-approval .ylt-point { pointer-events: none; }
+.ylt-demo-workbench-approval .ylt-point.is-highlighted { opacity: 1; stroke: white; stroke-width: 2; }
+.ylt-demo-workbench-approval .ylt-point.completed { fill: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-point.blocked { fill: #ff951b; }
+.ylt-demo-workbench-approval .ylt-status-body { height: 228px; margin-top: 16px; gap: 26px; align-items: center; }
+.ylt-demo-workbench-approval .ylt-status-total { flex: none; width: 209px; height: 228px; background: #f7f8fa; border-radius: 4px; padding: 16px; }
+.ylt-demo-workbench-approval .ylt-status-total p { height: 56px; margin: 0 0 12px; font-size: 16px; line-height: 32px; color: #1d2129; white-space: nowrap; }
+.ylt-demo-workbench-approval .ylt-status-total p b { font-family: Roboto, Arial, sans-serif; font-size: 32px; font-weight: 500; line-height: 32px; }
+.ylt-demo-workbench-approval .ylt-status-total li { grid-template-columns: 100px 1fr 1fr; height: 32px; font-size: 14px; line-height: 22px; white-space: nowrap; }
+.ylt-demo-workbench-approval .ylt-status-total li:not(:last-child) { border-bottom: 1px dashed #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-status-total li b, .ylt-demo-workbench-approval .ylt-status-total li em { text-align: right; font-family: Roboto, Arial, sans-serif; font-weight: 500; color: #1d2129; }
+.ylt-demo-workbench-approval .ylt-donut { flex: none; width: 180px; height: 180px; }
+.ylt-demo-workbench-approval .ylt-donut-ring { width: 164px; height: 164px; padding: 32px; transform: none; }
+.ylt-demo-workbench-approval .ylt-donut-tip { min-width: 0; padding: 9.6px; border-radius: 3.2px; font-size: 14px; }
+.ylt-demo-workbench-approval .ylt-donut-tip span { line-height: 16px; }
+.ylt-demo-workbench-approval .ylt-donut-tip b { display: inline; font-size: 14px; }
+.ylt-demo-workbench-approval .ylt-donut-tip i { border-radius: 50%; }
+.ylt-demo-workbench-approval .ylt-records table { table-layout: fixed; }
+.ylt-demo-workbench-approval .ylt-records th, .ylt-demo-workbench-approval .ylt-records td { height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 22px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(1) { width: 199px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(2) { width: auto; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(3) { width: 151px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(4) { width: 114px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(5) { width: 119px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(6) { width: 90px; }
+.ylt-demo-workbench-approval .ylt-result { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; padding: 0 9px; }
+.ylt-demo-workbench-approval .ylt-records td button { display: block; max-width: 100%; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ylt-demo-workbench-approval .ylt-th-caret { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* 顶栏与导航：Figma 2:3296 / 2:3180 几何核对。 */
+.ylt-demo-workbench-approval .ylt-topbar { box-shadow: 0 3px 2.5px rgb(72 79 91 / 8%); }
+.ylt-demo-workbench-approval .ylt-brand { gap: 6px; font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.ylt-demo-workbench-approval .ylt-industry { width: 240px; height: 32px; margin-left: 7px; padding: 0 8px; background: #f4f4f5; gap: 4px; }
+.ylt-demo-workbench-approval .ylt-industry > img:first-child { width: 18px; height: 18px; }
+.ylt-demo-workbench-approval .ylt-industry .ylt-caret { width: 16px; height: 16px; margin-left: auto; }
+.ylt-demo-workbench-approval .ylt-top-actions { gap: 0; }
+.ylt-demo-workbench-approval .ylt-top-actions label { margin-right: 20px; }
+.ylt-demo-workbench-approval .ylt-top-actions > button:not(.ylt-user):first-of-type { margin-right: 10px; }
+.ylt-demo-workbench-approval .ylt-top-actions > button:not(.ylt-user):nth-of-type(2) { margin-right: 20px; }
+.ylt-demo-workbench-approval .ylt-top-actions > i { margin: 0 20px 0 0; }
+.ylt-demo-workbench-approval .ylt-user > span { width: 42px; display: flex; flex-direction: column; gap: 1px; }
+.ylt-demo-workbench-approval .ylt-user > span { color: #292d31; font-size: 14px; line-height: 18px; }
+.ylt-demo-workbench-approval .ylt-user small { width: fit-content; height: 14px; margin: 0; padding: 2px 4px; border-radius: 2px; background: rgb(45 115 251 / 15%); color: #2d73fb; font-size: 8px; line-height: 10px; }
+.ylt-demo-workbench-approval .ylt-industry { position: absolute; top: 12px; left: 217px; margin-left: 0; }
+.ylt-demo-workbench-approval .ylt-nav-item.caret b img { width: 12px; height: 12px; }
+
+/* 业务交互补齐：内容型控件仅反馈真实点击目标，不改变工作台结构。 */
+/* 恢复原有 Segmented Control：保留浅灰容器与白色激活块。 */
+.ylt-demo-workbench-approval .ylt-tabs { padding: 2px; background: #f5f6f8; border-radius: 3px; }
+.ylt-demo-workbench-approval .ylt-tabs button,
+.ylt-demo-workbench-approval .ylt-tabs button.active { min-width: 64px; height: 20px; padding: 0; background: transparent; box-shadow: none; color: #4e5969; transition: color .12s ease, background-color .12s ease; }
+.ylt-demo-workbench-approval .ylt-tabs button:hover { color: #4e5969; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-tabs button.active { background: #fff; color: #1d2129; border-radius: 2px; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); }
+.ylt-demo-workbench-approval .ylt-stage-card:hover { border: 0; background: transparent; cursor: default; }
+.ylt-demo-workbench-approval .ylt-stage-card:hover strong { color: var(--stage); }
+.ylt-demo-workbench-approval .ylt-project-row:hover { background: transparent; }
+.ylt-demo-workbench-approval .ylt-project-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ylt-demo-workbench-approval .ylt-project-row .ylt-project-name { flex: 1; width: 170px; font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-approval .ylt-project-name:hover,
+.ylt-demo-workbench-approval .ylt-records td button:hover,
+.ylt-demo-workbench-approval .ylt-dynamic .ylt-project-name:hover { color: #2369e8; }
+.ylt-demo-workbench-approval .ylt-records tbody tr:hover { background: transparent; }
+.ylt-demo-workbench-approval .ylt-record-project { width: 100%; }
+.ylt-demo-workbench-approval .ylt-records td button { transition: color .12s ease; }
+/* 最新审批动态：已删除彩色圆点及为其预留的 8px 首列，正文左对齐到内容起点。 */
+.ylt-demo-workbench-approval .ylt-dynamic > article { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 22px 18px; gap: 6px; padding: 0; margin-bottom: 28px; border: 0; height: 46px; text-align: left; }
+.ylt-demo-workbench-approval .ylt-dynamic > article > span { display: contents; }
+.ylt-demo-workbench-approval .ylt-dynamic > article b { grid-column: 1 / 3; grid-row: 1; }
+.ylt-demo-workbench-approval .ylt-dynamic > article small { grid-column: 1; grid-row: 2; }
+.ylt-demo-workbench-approval .ylt-dynamic > article time { grid-column: 2; grid-row: 2; }
+.ylt-demo-workbench-approval .ylt-dynamic > article:not(:last-child)::after { content: ""; position: absolute; bottom: -14px; left: 0; right: 0; border-bottom: .5px solid #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-dynamic > article:last-child { margin-bottom: 0; }
+.ylt-demo-workbench-approval .ylt-dynamic > button:hover { background: transparent; }
+.ylt-demo-workbench-approval .ylt-status-total li:hover { background: transparent; }
+
+/* 统一的截断文本提示：仅在脚本确认文本实际溢出时启用。 */
+.ylt-demo-workbench-approval .ylt-tooltip.ylt-text-tooltip { min-width: 0; max-width: 320px; padding: 6px 8px; color: #fff; background: #1d2129; border: 0; border-radius: 3px; box-shadow: none; font-size: 12px; line-height: 18px; }
+.ylt-demo-workbench-approval .ylt-tooltip.ylt-text-tooltip b,
+.ylt-demo-workbench-approval .ylt-tooltip.ylt-text-tooltip span { color: inherit; font-size: inherit; line-height: inherit; }
+
+/* 处理结果：表头内轻量多选筛选浮层。 */
+.ylt-demo-workbench-approval .ylt-records { position: relative; }
+.ylt-demo-workbench-approval .ylt-filter-trigger { display: inline-grid; width: 14px; height: 14px; margin-left: 2px; padding: 0; vertical-align: -2px; place-items: center; }
+.ylt-demo-workbench-approval .ylt-filter-trigger img { display: block; }
+.ylt-demo-workbench-approval .ylt-filter-trigger:hover img,
+.ylt-demo-workbench-approval .ylt-filter-trigger.active img { filter: brightness(0) saturate(100%) invert(42%) sepia(92%) saturate(2455%) hue-rotate(205deg) brightness(103%) contrast(97%); cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-filter-popover { position: absolute; z-index: 12; top: 96px; right: 90px; width: 168px; padding: 12px; background: #fff; border: 1px solid #e5e6eb; border-radius: 4px; box-shadow: 0 4px 12px rgb(0 0 0 / 10%); color: #1d2129; font-size: 13px; }
+.ylt-demo-workbench-approval .ylt-filter-popover[hidden] { display: none; }
+.ylt-demo-workbench-approval .ylt-filter-options { display: grid; gap: 2px; }
+.ylt-demo-workbench-approval .ylt-filter-options label { display: flex; align-items: center; gap: 6px; height: 26px; color: #4e5969; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-filter-options input { appearance: none; position: relative; flex: 0 0 12px; width: 12px; height: 12px; margin: 0; border: 1px solid #e5e6eb; border-radius: 2px; background: #fff; }
+.ylt-demo-workbench-approval .ylt-filter-options input:hover { border-color: #c9cdd4; }
+.ylt-demo-workbench-approval .ylt-filter-options input:checked { border-color: #2d73fb; background: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-filter-options input:checked::after { content: ""; position: absolute; top: 1px; left: 3px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.ylt-demo-workbench-approval .ylt-filter-popover footer { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: auto; margin-top: 10px; padding-top: 8px; color: inherit; font-size: 13px; }
+.ylt-demo-workbench-approval .ylt-filter-popover footer::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: .5px; background: var(--floating-divider); }
+.ylt-demo-workbench-approval .ylt-filter-popover footer button { width: 100%; padding: 0; color: #4e5969; line-height: 20px; text-align: center; }
+.ylt-demo-workbench-approval .ylt-filter-popover footer .ylt-filter-confirm { color: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-filter-popover footer button:hover { color: #2369e8; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-empty-row td { height: 200px; color: #86909c; text-align: center; }
+
+/* Pagination 的边界态共用同一 Disabled 规则。 */
+.ylt-demo-workbench-approval .ylt-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+.ylt-demo-workbench-approval .ylt-pagination button:disabled:hover { color: #4e5969; border-color: #e5e6eb; background: transparent; }
+.ylt-demo-workbench-approval .ylt-page-next .ylt-pager-arrow { transform: rotate(180deg); }
+.ylt-demo-workbench-approval .ylt-page-numbers { display: inline-flex; gap: 8px; }
+.ylt-demo-workbench-approval .ylt-pagination > .ylt-page-numbers,
+.ylt-demo-workbench-approval .ylt-pagination > .ylt-page-size { height: auto; padding: 0; border: 0; }
+.ylt-demo-workbench-approval .ylt-page-size { position: relative; display: inline-flex; }
+.ylt-demo-workbench-approval .ylt-page-size-trigger { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 4px 10px; border: 1px solid #e5e6eb; color: #4e5969; }
+.ylt-demo-workbench-approval .ylt-page-size-trigger:hover { color: #1d2129; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-page-size-menu { position: absolute; z-index: 13; right: 0; bottom: 32px; width: 86px; padding: 4px 0; background: #fff; border: 1px solid #e5e6eb; border-radius: 3px; box-shadow: 0 4px 12px rgb(0 0 0 / 10%); }
+.ylt-demo-workbench-approval .ylt-page-size-menu[hidden] { display: none; }
+.ylt-demo-workbench-approval .ylt-page-size-menu button { display: block; width: 100%; height: 26px; padding: 0 10px; color: #4e5969; text-align: left; }
+.ylt-demo-workbench-approval .ylt-page-size-menu button:hover { color: #2d73fb; background: #f7f8fa; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-pagination label { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Figma 2:3293：侧栏收起控件位于右下角，分割线独立保留。 */
+.ylt-demo-workbench-approval .ylt-sidebar::after { content: ""; position: absolute; right: 0; bottom: 48px; left: 0; border-top: 1px solid #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-collapse { bottom: 16px; left: 162px; width: 16px; height: 16px; padding: 0; border: 0; z-index: 1; }
+
+/* 本页所有浮层容器统一使用 6px 圆角。 */
+.ylt-demo-workbench-approval .ylt-tooltip,
+.ylt-demo-workbench-approval .ylt-tooltip.ylt-text-tooltip,
+.ylt-demo-workbench-approval .ylt-donut-tip,
+.ylt-demo-workbench-approval .ylt-filter-popover,
+.ylt-demo-workbench-approval .ylt-page-size-menu { border-radius: var(--floating-radius); }
+.ylt-demo-workbench-approval .ylt-x-label.ylt-x-label-start { text-anchor: start; }
+.ylt-demo-workbench-approval .ylt-x-label.ylt-x-label-end { text-anchor: end; }
+
+/* 经办记录：内容驱动卡片与画布高度，分页始终留在正常文档流。 */
+.ylt-demo-workbench-approval .ylt-records { height: auto; min-height: 356px; }
+.ylt-demo-workbench-approval .ylt-shell { overflow: visible; }
+
+/* 真实横线来源：通用分页按钮边框；菜单项不应继承该边框。 */
+.ylt-demo-workbench-approval .ylt-page-size-menu button { border: 0; }
+
+/* ==========================================================================
+   审批经办工作台（02-workbench-approval）专用层
+   仅新增审批页模块；顶部导航、左侧导航、分页、Tooltip、筛选浮层、Canvas 机制
+   全部继续复用上方 leader 已验证规则，不重写。
+   ========================================================================== */
+
+/* 表格：沿用 leader 固定列布局 + 全列单行省略。 */
+.ylt-demo-workbench-approval table { table-layout: fixed; }
+.ylt-demo-workbench-approval th,
+.ylt-demo-workbench-approval td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 22px; vertical-align: middle; }
+.ylt-demo-workbench-approval .ylt-cell { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* 我的审批 + 我的待办：一张大卡片，height:auto + min-height，禁止 overflow:hidden。 */
+/* 审批页静态基准为 1320px，替换 leader 的 1446px 壳层基线；动态增长由 fitCanvas 保证。 */
+.ylt-demo-workbench-approval .ylt-shell { min-height: 1320px; }
+.ylt-demo-workbench-approval .ylt-approval-card { position: relative; height: auto; min-height: 552px; padding: 16px; overflow: hidden; }
+/* 顶部装饰背景：统一为 leader 已验证的呈现机制（容器不建 stacking context，
+   图片 absolute inset:0 铺满 216px 裁剪框，与 Figma 928×216/clipsContent 一致）。 */
+.ylt-demo-workbench-approval .ylt-approval-hero-background { position: absolute; inset: 0 0 auto; height: 216px; overflow: hidden; border-radius: 6px 6px 0 0; pointer-events: none; }
+.ylt-demo-workbench-approval .ylt-approval-hero-background img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+.ylt-demo-workbench-approval .ylt-approval-card > :not(.ylt-approval-hero-background) { position: relative; z-index: 1; }
+.ylt-demo-workbench-approval .ylt-approval-card > footer,
+.ylt-demo-workbench-approval .ylt-records > footer { height: 44px; display: flex; align-items: end; color: #86909c; font-size: 14px; }
+
+/* 4 张概览卡：212 × 88，间距 16；标题/数值/单位代码渲染，装饰层为资源槽位。 */
+.ylt-demo-workbench-approval .ylt-metric-row { display: grid; grid-template-columns: repeat(4, 212px); gap: 16px; margin-top: 20px; }
+/* 4 张概览卡：212 × 88，标题/数值/单位代码渲染，真实 52×52 图标。
+   背景 = Figma 212×88 原始 PNG（最底层，1:1 不拉伸）；CSS 渐变主体已移除。 */
+.ylt-demo-workbench-approval .ylt-metric-card {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  width: 212px; height: 88px; padding: 18px; border-radius: 3px; overflow: visible;
+  border: 1px solid transparent; background: transparent;
+}
+.ylt-demo-workbench-approval .ylt-metric-bg { position: absolute; inset: 0; width: 212px; height: 88px; object-fit: contain; z-index: 0; pointer-events: none; }
+/* Figma 原图 214×90（视觉 bounds 比逻辑 212×88 四周各外扩 1px 描边）：允许向四边各 bleed 1px，避免被卡片裁切。蓝两张仍为 212×88 @ 0,0。 */
+.ylt-demo-workbench-approval .ylt-metric-bg[src*="summary-priority-bg"],
+.ylt-demo-workbench-approval .ylt-metric-bg[src*="summary-processed-bg"] { width: 214px; height: 90px; left: -1px; top: -1px; right: auto; bottom: auto; }
+.ylt-demo-workbench-approval .ylt-metric-card > :not(.ylt-metric-bg) { position: relative; z-index: 1; }
+.ylt-demo-workbench-approval .ylt-metric-icon { flex: none; width: 52px; height: 52px; display: block; }
+.ylt-demo-workbench-approval .ylt-metric-text { min-width: 0; flex: 1; }
+.ylt-demo-workbench-approval .ylt-metric-card strong { display: block; font-size: 14px; font-weight: 700; line-height: 20px; color: #4e5969; transition: color 180ms ease; }
+/* 悬停卡片时标题沿用该卡的数字色：--tone 由 app.js 逐卡注入，与数值/单位同源 */
+.ylt-demo-workbench-approval .ylt-metric-card:hover strong { color: var(--tone); }
+.ylt-demo-workbench-approval .ylt-metric-card p { margin: 4px 0 0; font-size: 24px; line-height: 28px; color: var(--tone); font-family: Roboto, Arial, sans-serif; }
+.ylt-demo-workbench-approval .ylt-metric-card p span { margin-left: 3px; font-family: inherit; font-size: 14px; }
+
+/* 我的待办：分类 Tab + 搜索。 */
+.ylt-demo-workbench-approval .ylt-subsection-title { margin-top: 20px; height: 24px; }
+.ylt-demo-workbench-approval .ylt-todo-toolbar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+/* 我的待办分类 Tab：整组为分段控件（浅灰轨道 + 白色激活块），非散装按钮。 */
+.ylt-demo-workbench-approval .ylt-category-tabs { display: flex; gap: 2px; padding: 2px; background: #f5f6f8; border-radius: 3px; }
+.ylt-demo-workbench-approval .ylt-category { height: 24px; padding: 0 12px; border-radius: 2px; color: #4e5969; font-size: 14px; line-height: 24px; }
+.ylt-demo-workbench-approval .ylt-category:hover { color: #2d73fb; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-category.active { color: #2d73fb; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); }
+/* 右侧搜索：浅灰底容器，无描边线框。 */
+.ylt-demo-workbench-approval .ylt-todo-search { display: flex; align-items: center; gap: 6px; width: 180px; height: 32px; padding: 0 10px; border: 0; border-radius: 3px; background: #f7f8fa; }
+.ylt-demo-workbench-approval .ylt-todo-search img { flex: none; width: 16px; height: 16px; }
+.ylt-demo-workbench-approval .ylt-todo-search input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 14px; background: transparent; }
+
+/* 表格定位上下文：筛选浮层按触发按钮计算偏移，不使用写死坐标。 */
+.ylt-demo-workbench-approval .ylt-table-area { position: relative; margin-top: 12px; }
+.ylt-demo-workbench-approval .ylt-filter-popover { top: 0; right: 0; }
+
+/* 我的待办列宽（总宽 896px）。 */
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(1) { width: 146px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(2) { width: 96px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(3) { width: 94px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(4) { width: 89px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(5) { width: 120px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(6) { width: 162px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(7) { width: 91px; }
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(8) { width: 98px; }
+/* 我的待办 · 操作列：表头与单元格统一居中（列宽 / 行高 / 字号均不变） */
+.ylt-demo-workbench-approval .ylt-todo-table th:nth-child(8),
+.ylt-demo-workbench-approval .ylt-todo-table td:nth-child(8) { text-align: center; }
+/* .ylt-ops 是定宽 64px 的块级 flex，text-align 对块级子盒无效，需靠 auto 外边距在单元格内居中 */
+.ylt-demo-workbench-approval .ylt-todo-table td:nth-child(8) .ylt-ops { margin: 0 auto; }
+
+/* 最近审批记录列宽（总宽 896px，Figma 节点 2:2875 正式确认）。 */
+.ylt-demo-workbench-approval .ylt-records th:nth-child(1) { width: 119px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(2) { width: 167px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(3) { width: 99px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(4) { width: 138px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(5) { width: 103px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(6) { width: 180px; }
+.ylt-demo-workbench-approval .ylt-records th:nth-child(7) { width: 90px; }
+
+/* 标签与操作列 */
+.ylt-demo-workbench-approval .ylt-focus-tag { display: inline-block; max-width: 100%; padding: 0 6px; border-radius: 2px; font-size: 13px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.ylt-demo-workbench-approval .ylt-focus-tag.blue { color: #2d73fb; background: #e8f1ff; }
+.ylt-demo-workbench-approval .ylt-focus-tag.orange { color: #ff8a1d; background: #fff4e5; }
+.ylt-demo-workbench-approval .ylt-focus-tag.red { color: #f4514b; background: #ffe5e4; }
+.ylt-demo-workbench-approval .ylt-focus-tag.green { color: #14b87a; background: #e6fbf1; }
+.ylt-demo-workbench-approval .ylt-result.red { color: #f4514b; background: #ffe5e4; }
+.ylt-demo-workbench-approval .ylt-ops { display: flex; align-items: center; gap: 4px; width: 64px; }
+.ylt-demo-workbench-approval .ylt-ops button { color: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-more-ops { flex: none; width: 18px; height: 18px; display: block; margin-top: 2px; }
+
+/* 长分页省略号：非按钮、不可点击 */
+.ylt-demo-workbench-approval .ylt-page-ellipsis { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 28px; color: #86909c; font-size: 14px; user-select: none; }
+
+/* 趋势图：复用 leader 折线实现，新增面积渐变 */
+.ylt-demo-workbench-approval .ylt-legend .added::before { background: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-legend .processed::before { background: #19bd80; }
+.ylt-demo-workbench-approval .ylt-series.added { stroke: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-series.processed { stroke: #19bd80; }
+.ylt-demo-workbench-approval .ylt-area { stroke: none; }
+.ylt-demo-workbench-approval .ylt-area.added { fill: url(#ylt-area-added); }
+.ylt-demo-workbench-approval .ylt-area.processed { fill: url(#ylt-area-processed); }
+.ylt-demo-workbench-approval .ylt-point.added { fill: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-point.processed { fill: #19bd80; }
+.ylt-demo-workbench-approval .ylt-tooltip i.green { background: #19bd80; }
+
+/* 审批结果预览：柱状图（新增） */
+.ylt-demo-workbench-approval .ylt-bar-chart { height: 196px; margin-top: 12px; }
+.ylt-demo-workbench-approval .ylt-bar-chart svg { width: 100%; height: 100%; overflow: visible; }
+.ylt-demo-workbench-approval .ylt-bar-band { fill: transparent; }
+.ylt-demo-workbench-approval .ylt-bar-band.is-active { fill: #f7f8fa; }
+
+/* =====================================================================
+   三工作台统一（方案 C）｜Golden Reference = 03-workbench-industry
+   只迁移同类组件规则：Buttons/Segment、Pagination、Table、Popup、Sidebar。
+   02 的业务内容 / 角色 / 字段 / 模块顺序 / 页面 Geometry 保持不变。
+   ===================================================================== */
+
+/* ---- A. Segment：track › thumb › button text 三层结构（局部 offset 坐标） ---- */
+.ylt-demo-workbench-approval .ylt-segment { position: relative; display: flex; align-items: center; }
+.ylt-demo-workbench-approval .ylt-segment > button { position: relative; z-index: 1; background: transparent; }
+.ylt-demo-workbench-approval .ylt-segment-thumb { position: absolute; left: 0; width: var(--segment-width, 0px); transform: translateX(var(--segment-x, 0px)); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); pointer-events: none; }
+.ylt-demo-workbench-approval .segment-sm .ylt-segment-thumb { top: 2px; bottom: 2px; border-radius: 2px; }
+.ylt-demo-workbench-approval .ylt-segment.is-ready .ylt-segment-thumb { transition: transform .2s cubic-bezier(.2, .8, .2, 1), width .2s cubic-bezier(.2, .8, .2, 1); }
+.ylt-demo-workbench-approval .ylt-segment > button { transition: color .2s cubic-bezier(.2, .8, .2, 1); }
+
+/* A-1. Table Segment（我的待办分类切换）：内容宽度 + 左右 16px + nowrap，禁止 flex:1 / 平均分栏 */
+.ylt-demo-workbench-approval .ylt-category-tabs { width: max-content; }
+/* 按钮 28 + 轨道 padding 2×2 = 32，与右侧 .ylt-todo-search 的 32px 对齐。
+   line-height 与 height 同步为 28，消除此前 height:20 / line-height:24 的冲突。 */
+.ylt-demo-workbench-approval .ylt-category { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: max-content; height: 28px; line-height: 28px; padding: 0 16px; white-space: nowrap; background: transparent; box-shadow: none; }
+.ylt-demo-workbench-approval .ylt-category:hover { color: #2d73fb; cursor: pointer; }
+.ylt-demo-workbench-approval .ylt-category.active { color: #1d2129; background: transparent; box-shadow: none; }
+/* 分类名：line-height 与按钮 height 同步，保证垂直居中 */
+.ylt-demo-workbench-approval .ylt-category-label { line-height: 28px; }
+
+/* A-2. Chart Mini Segment（图表周期）：保持 flex:1 等分 + 白色 thumb，active 不改成蓝底 */
+.ylt-demo-workbench-approval .ylt-tabs > button { flex: 1; background: transparent; }
+.ylt-demo-workbench-approval .ylt-tabs > button.active { background: transparent; color: #1d2129; box-shadow: none; }
+
+/* ---- B. Pagination：迁移 03 最终盒模型 ---- */
+.ylt-demo-workbench-approval .ylt-pagination { display: flex; align-items: center; gap: 16px; }
+.ylt-demo-workbench-approval .ylt-page-group { display: inline-flex; align-items: center; gap: 8px; }
+.ylt-demo-workbench-approval .ylt-pagination .ylt-page-numbers { display: inline-flex; align-items: center; gap: 8px; }
+.ylt-demo-workbench-approval .ylt-pagination .ylt-page-number { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 28px; padding: 3px 6px; border: 1px solid #e5e6eb; border-radius: 2px; }
+.ylt-demo-workbench-approval .ylt-pagination .ylt-page-number.active { border-color: #2d73fb; color: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-pagination .ylt-page-ellipsis { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 28px; height: 28px; padding: 3px 6px; border: 0; border-radius: 0; background: transparent; color: #c9cdd4; }
+.ylt-demo-workbench-approval .ylt-pagination .ylt-page-prev,
+.ylt-demo-workbench-approval .ylt-pagination .ylt-page-next { min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid #e5e6eb; border-radius: 2px; }
+.ylt-demo-workbench-approval .ylt-pagination button:hover:not(:disabled) { color: #2369e8; border-color: #2369e8; }
+.ylt-demo-workbench-approval .ylt-pagination button:disabled:hover { color: #4e5969; border-color: #e5e6eb; background: transparent; }
+
+/* ---- C. Table：table-area › table-wrap › table，pagination 在 wrap 之外 ---- */
+.ylt-demo-workbench-approval .ylt-table-area { position: relative; display: flex; flex-direction: column; }
+/* 242 = 表头 40 + 5 行 × 40 + 上下边框 2，取自 02 当前 5 条状态的真实 Geometry */
+.ylt-demo-workbench-approval .ylt-table-wrap { position: relative; width: 100%; height: 242px; overflow-y: auto; overflow-x: hidden; border: 1px solid #e5e6eb; border-radius: 3px; scrollbar-width: none; }
+.ylt-demo-workbench-approval .ylt-table-wrap::-webkit-scrollbar { width: 0; height: 0; }
+.ylt-demo-workbench-approval .ylt-table-wrap > table { border: 0; border-radius: 0; overflow: visible; }
+.ylt-demo-workbench-approval .ylt-table-wrap thead th { position: sticky; top: 0; z-index: 2; }
+.ylt-demo-workbench-approval .ylt-table-wrap th { background: #f2f3f5; color: #1d2129; }
+.ylt-demo-workbench-approval .ylt-scroll-indicator { position: absolute; right: 2px; width: 4px; border-radius: 2px; background: #4e5969; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.ylt-demo-workbench-approval .ylt-scroll-indicator.is-visible { opacity: .6; }
+.ylt-demo-workbench-approval .ylt-scroll-indicator.is-hover { opacity: .3; }
+
+/* ---- D. Popup：去掉硬编码定位，改由 JS 以 trigger 为锚点；footer 用真实 border ---- */
+.ylt-demo-workbench-approval .ylt-filter-popover { top: auto; right: auto; }
+.ylt-demo-workbench-approval .ylt-filter-popover footer { border-top: 1px solid #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-filter-popover footer::before { content: none; }
+
+/* ---- E. Sidebar：图标内联着色、Active>Hover、收起态、删除纵向/伪元素分割线 ---- */
+.ylt-demo-workbench-approval .ylt-sidebar::after { content: none; }
+.ylt-demo-workbench-approval .ylt-nav-icon { display: flex; flex: 0 0 20px; width: 20px; height: 20px; }
+.ylt-demo-workbench-approval .ylt-nav-icon svg,
+.ylt-demo-workbench-approval .ylt-nav-icon img { display: block; width: 20px; height: 20px; }
+/* Figma 导出的 nav-*.svg 自带两块画布瓦片（20×20 #1E1E1E + 1440×1446 #F5F6F7），只隐藏瓦片 */
+.ylt-demo-workbench-approval .ylt-nav-icon svg > rect,
+.ylt-demo-workbench-approval .ylt-nav-icon svg > g > rect { display: none; }
+.ylt-demo-workbench-approval .ylt-nav-item:hover .ylt-nav-icon,
+.ylt-demo-workbench-approval .ylt-nav-item.active .ylt-nav-icon { color: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-nav-item:hover .ylt-nav-icon [fill^="#"],
+.ylt-demo-workbench-approval .ylt-nav-item.active .ylt-nav-icon [fill^="#"] { fill: currentColor; }
+.ylt-demo-workbench-approval .ylt-nav-item:hover .ylt-nav-icon [stroke^="#"],
+.ylt-demo-workbench-approval .ylt-nav-item.active .ylt-nav-icon [stroke^="#"] { stroke: currentColor; }
+.ylt-demo-workbench-approval .ylt-nav-item.active,
+.ylt-demo-workbench-approval .ylt-nav-item.active:hover { background: #e6ecfa; color: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-nav-group h3 { font-size: 14px; }
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-sidebar { width: 56px; }
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-main { margin-left: 56px; }
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-rail { left: 998px; }
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-nav-group h3,
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-nav-item > span:not(.ylt-nav-icon),
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-nav-item b,
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-subnav { display: none; }
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-nav-item,
+.ylt-demo-workbench-approval .ylt-shell.is-collapsed .ylt-nav-item.active { width: 40px; height: 40px; margin: 0 8px; padding: 0; justify-content: center; }
+
+/* ---- F. 禁黑闪：清除 UA 近黑 outline / tap 高亮，保留蓝色可访问焦点环 ---- */
+.ylt-demo-workbench-approval button:focus { outline: none; }
+.ylt-demo-workbench-approval button:focus-visible { outline: 2px solid rgb(45 115 251 / 45%); outline-offset: 2px; }
+.ylt-demo-workbench-approval button { -webkit-tap-highlight-color: transparent; }
+
+/* ===== Showcase Mode（index.html?mode=showcase）=====
+   只做一件事：隐藏 Sidebar 并释放其 200px 横向占用。
+   Header 保留；Main 左移；Rail 同步左移并保持 Full Mode 中 Main↔Rail 的 14px 间距。
+   不改动 Main / Rail / 卡片 / 表格 / 图表宽度，不重排业务内容。 */
+.ylt-demo-workbench-approval.is-showcase { min-width: 0; }
+.ylt-demo-workbench-approval .ylt-shell.is-showcase { width: calc(1440px - var(--shell-sidebar-w)); }
+.ylt-demo-workbench-approval .ylt-shell.is-showcase .ylt-sidebar { display: none; }
+.ylt-demo-workbench-approval .ylt-shell.is-showcase .ylt-main { margin-left: 0; }
+.ylt-demo-workbench-approval .ylt-shell.is-showcase .ylt-rail { left: calc(var(--shell-main-w) + var(--shell-rail-gap)); }
+
+/* ===== Showcase 进场统一（对齐 03 产业处）=====
+   目标：三个角色切换后都是「旧页面退出 → 新页面从右向左滑入 + 180ms 淡入」，不出现瞬时跳变、不出现加载后放大。
+   ① 布局过渡：本页原本没有 sidebar/main/rail 的过渡（实测 transition-duration: 0s），
+      is-showcase 一加就是瞬时跳变；补齐 03 §3.2 的同源规则。
+      限定 .ylt-shell.is-showcase → 仅 Showcase 生效，Full Mode 无过渡（与改动前一致），折叠态也不受影响。
+      （过渡由「加类后的样式」声明即可生效：加类前 .ylt-main 已因 fitCanvas() 读取 offsetWidth 完成一次样式计算，
+       before-change 值为 Full Mode 的 margin-left:200px。） */
+.ylt-demo-workbench-approval .ylt-shell.is-showcase .ylt-sidebar,
+.ylt-demo-workbench-approval .ylt-shell.is-showcase .ylt-main,
+.ylt-demo-workbench-approval .ylt-shell.is-showcase .ylt-rail { transition: width .18s ease, margin-left .18s ease, left .18s ease; }
+/* ② 淡入：与位移同一条 180ms 时间线。@keyframes 只声明 opacity，
+   不触碰 fitCanvas() 写入 .ylt-shell 的 inline transform: scale()。 */
+.ylt-demo-workbench-approval .ylt-shell.is-showcase { animation: ylt-showcase-enter 180ms ease both; }
+@keyframes ylt-showcase-enter { from { opacity: 0; } to { opacity: 1; } }
+/* ③ body 外边距清零：03 已有等价规则（body:has(> .ylt-demo-viewport > .ylt-demo-workbench-industry)），本页缺失。
+   浏览器默认 8px → .ylt-demo-viewport 可用宽少 16px（实测 1093 vs 1109），
+   fitCanvas() 先按 1093 算出 scale(0.881452)，等 04 注入 body{margin:0} 后再放大到 scale(0.894355)，
+   表现为「新页面出现后又放大一下」。限定 .is-showcase → Full Mode 保持浏览器默认外边距，渲染不变。 */
+body:has(> .ylt-demo-viewport > .ylt-demo-workbench-approval.is-showcase) { margin: 0; padding: 0; }
+.ylt-demo-workbench-approval .ylt-bar { fill: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-bar-value { fill: #4e5969; font-size: 11px; font-family: inherit; }
+
+/* 右栏模块 */
+.ylt-demo-workbench-approval .ylt-verify { min-height: 282px; }
+.ylt-demo-workbench-approval .ylt-verify-list { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+/* 核验提醒：3 个独立浅灰 item（252×62），条目间 12px gap，不使用分割线。 */
+/* 核验提醒：固定 60px（Figma 实测 60/gap12/#F7F8FA），内容垂直居中，不自动撑高。 */
+.ylt-demo-workbench-approval .ylt-verify-list article { height: 62px; box-sizing: border-box; padding: 7px 8px 7px 12px; background: #f7f8fa; border-radius: 4px; display: flex; align-items: center; gap: 8px; }
+.ylt-demo-workbench-approval .ylt-verify-content { display: flex; flex: 1 0 0; flex-direction: column; gap: 4px; min-width: 0; }
+.ylt-demo-workbench-approval .ylt-verify-list p { height: 22px; margin: 0; font-size: 14px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ylt-demo-workbench-approval .ylt-verify-meta { display: flex; align-items: center; gap: 8px; height: 22px; }
+.ylt-demo-workbench-approval .ylt-verify-list .ylt-focus-tag { display: block; flex: none; height: 22px; padding: 0; border-radius: 0; background: transparent; font-size: 12px; line-height: 22px; }
+.ylt-demo-workbench-approval .ylt-verify-divider { display: block; flex: none; width: 1px; height: 10px; background: #e5e6eb; }
+.ylt-demo-workbench-approval .ylt-verify-arrow { position: relative; top: auto; right: auto; flex: none; width: 14px; height: 14px; display: block; transform: none; }
+.ylt-demo-workbench-approval .ylt-verify-list time { flex: none; color: #4e5969; font-size: 12px; line-height: 22px; }
+.ylt-demo-workbench-approval .ylt-quick { height: auto; min-height: 148px; }
+.ylt-demo-workbench-approval .ylt-distribution { min-height: 220px; }
+.ylt-demo-workbench-approval .ylt-distribution ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.ylt-demo-workbench-approval .ylt-distribution li { display: grid; grid-template-columns: 68px minmax(0, 1fr) 24px; align-items: center; gap: 8px; height: 32px; font-size: 13px; color: #4e5969; }
+.ylt-demo-workbench-approval .ylt-progress { display: block; height: 6px; border-radius: 3px; background: #f2f3f5; overflow: hidden; }
+.ylt-demo-workbench-approval .ylt-progress i { display: block; height: 100%; border-radius: 3px; background: #2d73fb; }
+.ylt-demo-workbench-approval .ylt-distribution b { font-weight: 500; color: #1d2129; text-align: right; }
+.ylt-demo-workbench-approval .ylt-dynamic { height: auto; min-height: 0; }
+
+/* 资源已接入：真实 PNG 经 DOM <img> 渲染，不再依赖透明兜底背景。 */
+
+/* 审批处理趋势 / 审批结果预览：共用同一套图表卡几何。
+   外卡 457×300 + padding16 → header 24 → 间距 16 → 图表区 425×228（y=56）。 */
+.ylt-demo-workbench-approval .ylt-chart-plot { position: relative; margin-top: 16px; height: 228px; }
+.ylt-demo-workbench-approval .ylt-chart-plot > .ylt-legend { position: absolute; top: 0; left: 0; right: 0; height: 20px; margin: 0; }
+.ylt-demo-workbench-approval .ylt-chart-plot .ylt-chart-svg { position: absolute; top: 32px; left: 0; right: 0; height: 196px; margin: 0; }
+/* 审批结果预览：内部 425×228 图表容器 6px 圆角（柱子保持 0 圆角）。 */
+.ylt-demo-workbench-approval .ylt-results .ylt-chart-plot { border-radius: 6px; overflow: hidden; }
+/* 审批类型分布：仅本模块字重提升到 500，不扩散到表格/导航/其他卡片。 */
+.ylt-demo-workbench-approval .ylt-distribution li { font-weight: 500; }

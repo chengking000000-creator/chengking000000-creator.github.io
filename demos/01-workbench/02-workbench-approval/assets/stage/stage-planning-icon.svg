@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="26.9176" height="26.9176" viewBox="0 0 26.9176 26.9176" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ri-building-fill">
+<path id="Union" d="M18.4373 3.52132C18.9635 3.52134 19.3905 3.96785 19.3905 4.51839V11.5653H21.0565C22.1019 11.5657 22.9499 12.4133 22.95 13.4588V21.0555C22.9498 22.3478 21.9016 23.3961 20.6092 23.3963H18.7674C18.6645 23.4362 18.5535 23.4588 18.4373 23.4588H5.09945C4.57327 23.4588 4.14632 23.0123 4.14632 22.4618V4.51839C4.14632 3.96784 4.57327 3.52132 5.09945 3.52132H18.4373ZM19.3905 21.3963H20.6092C20.797 21.3961 20.9498 21.2433 20.95 21.0555V13.5653H19.3905V21.3963Z" fill="url(#paint0_linear_0_52)"/>
+<path id="Vector" d="M7.33069 11.9588H13.3307" stroke="#4080FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M7.33071 8.45882H11.3307" stroke="#4080FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_52" x1="13.5482" y1="3.52132" x2="13.5482" y2="23.4588" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

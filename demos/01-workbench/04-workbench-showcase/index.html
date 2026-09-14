@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>产业一链通 · 三角色工作台作品集</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="showcase-viewport">
+      <div class="showcase-canvas">
+        <div class="base-layer">
+          <img class="showcase-base" src="assets/showcase-base@2x.png" width="1920" height="3384" alt="" />
+        </div>
+
+        <div class="role-analysis-layer">
+          <img class="role-analysis" data-role="industry" src="assets/role-industry@2x.png" width="658" height="661" alt="" />
+          <img class="role-analysis" data-role="project" src="assets/role-project@2x.png" width="658" height="661" alt="" />
+          <img class="role-analysis" data-role="approval" src="assets/role-approval@2x.png" width="658" height="661" alt="" />
+        </div>
+
+        <div class="role-switcher" role="group" aria-label="角色切换">
+          <button type="button" data-role="industry" aria-pressed="false">产业处角色</button>
+          <button type="button" data-role="project" aria-pressed="false">项目经办角色</button>
+          <button type="button" data-role="approval" aria-pressed="false">审批经办角色</button>
+        </div>
+
+        <div class="workbench-frame">
+          <div class="workbench-content">
+            <div class="interactive-layer">
+              <iframe
+                class="workbench-iframe"
+                title="角色工作台"
+                src="../03-workbench-industry/index.html?mode=showcase"
+              ></iframe>
+            </div>
+            <div class="static-layer" hidden></div>
+          </div>
+          <div class="workbench-error" hidden>工作台加载失败</div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

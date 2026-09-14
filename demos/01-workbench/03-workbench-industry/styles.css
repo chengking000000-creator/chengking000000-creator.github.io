@@ -1,0 +1,456 @@
+/* 03 产业处工作台｜作用域：.ylt-demo-workbench-industry
+   本文件只服务第一阶段：公共骨架 + 顶部导航 + 左侧导航 + Figma 2:1097 顶部综合模块。
+   纪律：无覆写链、无魔法数值、无无作用域全局元素选择器、无伪元素补丁、无 filter 凑色。
+   资源宽高一律取 Figma 原始像素（见 docs/ASSET-MANIFEST.md），不做 resize。 */
+
+/* 原 html, body { margin:0; padding:0 } 属「宿主页面级」全局规则，同页嵌入时会污染宿主。
+   改为「仅当本 Demo 独占本文档时生效」：.ylt-demo-viewport 必须是 body 的直接子节点
+   （独立访问与 iframe 内均满足；被作品集宿主同页嵌入、外面还有宿主容器时不命中）。
+   独立访问下的渲染结果与修改前完全一致（body 仍为 0 边距）。 */
+body:has(> .ylt-demo-viewport > .ylt-demo-workbench-industry) { margin: 0; padding: 0; }
+
+.ylt-demo-viewport { width: 100%; overflow: hidden; }
+
+.ylt-demo-workbench-industry {
+  --text: #1d2129;
+  --secondary: #4e5969;
+  --muted: #86909c;
+  --line: #e5e6eb;
+  --blue: #2d73fb;
+  --green: #15b776;
+  --orange: #ff951b;
+  --red: #f4514b;
+  --rise: #f76560;
+  --fall: #3cc58e;
+  --panel-radius: 6px;
+  /* Shell 布局参数：仅服务于 Full / Showcase 模式切换，不做全面 Token 化 */
+  --shell-header-h: 56px;
+  --shell-sidebar-w: 200px;
+  --shell-main-w: 928px;
+  --shell-rail-w: 284px;
+  --shell-rail-gap: 14px;
+  width: 100%;
+  min-width: 0;
+  background: #f4f5f7;
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+.ylt-demo-workbench-industry * { box-sizing: border-box; }
+.ylt-demo-workbench-industry button,
+.ylt-demo-workbench-industry input { font: inherit; }
+.ylt-demo-workbench-industry button { border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* 黑色闪烁真实来源（实测）：① UA 默认 -webkit-tap-highlight-color: rgba(0,0,0,.18)，按下即叠一层半透明黑；
+   ② UA :focus-visible 的 outline:auto，实测 outlineColor = rgb(16,16,16) 近黑。
+   按来源定点清除，不用 all:unset，键盘焦点环改为蓝色保留。 */
+.ylt-demo-workbench-industry button:focus { outline: none; }
+.ylt-demo-workbench-industry button:focus-visible { outline: 2px solid rgb(45 115 251 / 45%); outline-offset: 2px; }
+.ylt-demo-workbench-industry img { display: block; }
+/* 作用域内的语义元素清零：p / dl / dd 的 UA 默认外边距会撑高卡片文本块 */
+.ylt-demo-workbench-industry h1,
+.ylt-demo-workbench-industry h2,
+.ylt-demo-workbench-industry h3,
+.ylt-demo-workbench-industry p,
+.ylt-demo-workbench-industry dl,
+.ylt-demo-workbench-industry dt,
+.ylt-demo-workbench-industry dd { margin: 0; padding: 0; }
+
+/* ===== 1. 页面骨架：1440 × 1657，主内容 928 + 14 + 284 = 1226 ===== */
+.ylt-demo-workbench-industry .ylt-shell { position: relative; width: 1440px; min-height: 1657px; margin: 0 auto; background: #f4f5f7; }
+.ylt-demo-workbench-industry .ylt-main { width: 928px; margin-left: 200px; padding: 14px 0; }
+.ylt-demo-workbench-industry .ylt-rail { position: absolute; top: 70px; left: 1142px; width: 284px; }
+.ylt-demo-workbench-industry .ylt-panel { position: relative; background: #fff; border-radius: var(--panel-radius); }
+
+/* ===== 2. 顶部导航（高 56） ===== */
+.ylt-demo-workbench-industry .ylt-topbar { position: relative; z-index: 3; display: flex; align-items: center; height: 56px; padding: 0 16px; background: #fff; box-shadow: 0 3px 2.5px rgb(72 79 91 / 8%); }
+.ylt-demo-workbench-industry .ylt-brand { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; }
+.ylt-demo-workbench-industry .ylt-logo { width: 26px; height: 26px; }
+.ylt-demo-workbench-industry .ylt-industry { position: absolute; top: 12px; left: 217px; display: inline-flex; align-items: center; gap: 4px; width: 240px; height: 32px; padding: 0 8px; background: #f4f4f5; border-radius: 3px; color: var(--secondary); font-size: 14px; }
+.ylt-demo-workbench-industry .ylt-industry > img:first-child { width: 18px; height: 18px; }
+.ylt-demo-workbench-industry .ylt-industry .ylt-caret { width: 12px; height: 12px; margin-left: auto; }
+.ylt-demo-workbench-industry .ylt-top-actions { display: flex; align-items: center; margin-left: auto; }
+.ylt-demo-workbench-industry .ylt-search { display: flex; align-items: center; gap: 4px; width: 200px; height: 32px; margin-right: 20px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; }
+.ylt-demo-workbench-industry .ylt-search img { width: 18px; height: 18px; }
+.ylt-demo-workbench-industry .ylt-search input { width: 100%; border: 0; outline: 0; font-size: 14px; }
+.ylt-demo-workbench-industry .ylt-top-actions > button:not(.ylt-user) { width: 32px; height: 32px; }
+.ylt-demo-workbench-industry .ylt-top-actions > button:not(.ylt-user) > img { width: 32px; height: 32px; }
+.ylt-demo-workbench-industry .ylt-top-actions > button:not(.ylt-user):first-of-type { margin-right: 10px; }
+.ylt-demo-workbench-industry .ylt-top-actions > button:not(.ylt-user):nth-of-type(2) { margin-right: 20px; }
+.ylt-demo-workbench-industry .ylt-top-actions > i { width: .5px; height: 16px; background: #d3d4d7; }
+.ylt-demo-workbench-industry .ylt-user { display: flex; align-items: center; gap: 8px; }
+.ylt-demo-workbench-industry .ylt-user > img:first-child { width: 34px; height: 34px; }
+.ylt-demo-workbench-industry .ylt-user > span { display: flex; flex-direction: column; gap: 1px; width: 42px; color: #292d31; font-size: 14px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-user small { width: fit-content; padding: 2px 4px; border-radius: 2px; background: rgb(45 115 251 / 15%); color: var(--blue); font-size: 8px; line-height: 10px; }
+.ylt-demo-workbench-industry .ylt-user .ylt-caret { width: 12px; height: 12px; margin-left: 5px; }
+
+/* ===== 3. 左侧导航（x 0 / y 56 / w 200） ===== */
+.ylt-demo-workbench-industry .ylt-sidebar { position: absolute; top: 56px; bottom: 0; left: 0; display: flex; flex-direction: column; width: 200px; padding-top: 9px; background: #f7f8fa; }
+.ylt-demo-workbench-industry .ylt-nav-group h3 { margin: 16px 22px 6px; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-nav-item { display: flex; align-items: center; gap: 8px; width: 168px; height: 50px; margin: 0 16px; padding: 0 6px; border-radius: 3px; color: var(--text); font-size: 15px; line-height: 22px; text-align: left; }
+.ylt-demo-workbench-industry .ylt-nav-icon { display: flex; flex: 0 0 20px; width: 20px; height: 20px; }
+.ylt-demo-workbench-industry .ylt-nav-icon svg,
+.ylt-demo-workbench-industry .ylt-nav-icon img { display: block; width: 20px; height: 20px; }
+/* Figma 导出的 nav-*.svg 一律带两块画布瓦片（20×20 #1E1E1E + 1440×1446 #F5F6F7），
+   把 20×20 图标变成「不透明方块」：<img> 形态下颜色烘焙在 path 上，既不能随 color 变色，
+   也会在 hover / selected 底色上压出一块浅色矩形（收起态只剩图标时尤其明显）。
+   这里只隐藏这两块瓦片，图标本体的 path 与颜色一律不动，不重绘、不换资源。 */
+.ylt-demo-workbench-industry .ylt-nav-icon svg > rect,
+.ylt-demo-workbench-industry .ylt-nav-icon svg > g > rect { display: none; }
+.ylt-demo-workbench-industry .ylt-nav-item b { display: flex; margin-left: auto; }
+.ylt-demo-workbench-industry .ylt-nav-item b img { width: 12px; height: 12px; }
+.ylt-demo-workbench-industry .ylt-nav-item.closed b { transform: rotate(-90deg); }
+/* Hover：文字与图标同步走 currentColor；背景沿用项目既有 hover token #f0f4ff */
+.ylt-demo-workbench-industry .ylt-nav-item:hover,
+.ylt-demo-workbench-industry .ylt-subnav button:hover { background: #f0f4ff; color: var(--blue); }
+.ylt-demo-workbench-industry .ylt-nav-item:hover .ylt-nav-icon,
+.ylt-demo-workbench-industry .ylt-nav-item.active .ylt-nav-icon { color: var(--blue); }
+.ylt-demo-workbench-industry .ylt-nav-item:hover .ylt-nav-icon [fill^="#"],
+.ylt-demo-workbench-industry .ylt-nav-item.active .ylt-nav-icon [fill^="#"] { fill: currentColor; }
+.ylt-demo-workbench-industry .ylt-nav-item:hover .ylt-nav-icon [stroke^="#"],
+.ylt-demo-workbench-industry .ylt-nav-item.active .ylt-nav-icon [stroke^="#"] { stroke: currentColor; }
+/* Selected 优先级高于 Hover：原实现 .active 与 :hover 特异性相同且写在前面，
+   导致选中项 hover 时被 #f0f4ff 覆盖。改用 .active:hover 提升特异性锁定选中态。 */
+.ylt-demo-workbench-industry .ylt-nav-item.active,
+.ylt-demo-workbench-industry .ylt-nav-item.active:hover { height: 40px; margin-top: 5px; margin-bottom: 5px; background: #e6ecfa; color: var(--blue); }
+.ylt-demo-workbench-industry .ylt-subnav button { display: block; width: 168px; height: 40px; margin: 0 16px; padding-left: 44px; border-radius: 3px; color: #494a4c; font-size: 14px; text-align: left; }
+.ylt-demo-workbench-industry .ylt-subnav.collapsed { display: none; }
+.ylt-demo-workbench-industry .ylt-collapse { width: 16px; height: 16px; margin: auto 0 16px 40px; }
+.ylt-demo-workbench-industry .ylt-collapse img { width: 16px; height: 16px; transition: transform .18s ease; }
+
+/* ===== 3.2 收起态：sidebar 56 = item 40 + margin 8×2，严格相等 → 无溢出、无左右白线 ===== */
+.ylt-demo-workbench-industry .ylt-sidebar,
+.ylt-demo-workbench-industry .ylt-main,
+.ylt-demo-workbench-industry .ylt-rail { transition: width .18s ease, margin-left .18s ease, left .18s ease; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-sidebar { width: 56px; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-main { margin-left: 56px; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-rail { left: 998px; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-nav-group h3,
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-nav-item > span:not(.ylt-nav-icon),
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-nav-item b,
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-subnav { display: none; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-nav-item,
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-nav-item.active { width: 40px; height: 40px; margin: 0 8px; padding: 0; justify-content: center; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-collapse { margin-left: 0; align-self: center; }
+.ylt-demo-workbench-industry .ylt-shell.is-collapsed .ylt-collapse img { transform: rotate(180deg); }
+
+/* ===== 4. Figma 2:1097 顶部综合模块（928 × 495，padding 16） ===== */
+.ylt-demo-workbench-industry .ylt-overview { width: 928px; height: 495px; padding: 16px; }
+/* Hero 装饰层：只负责自身 216px 可视区域，不参与指标卡裁剪 */
+.ylt-demo-workbench-industry .ylt-overview-hero { position: absolute; inset: 0 0 auto; height: 216px; overflow: hidden; border-radius: var(--panel-radius) var(--panel-radius) 0 0; pointer-events: none; }
+.ylt-demo-workbench-industry .ylt-overview-hero > img { width: 928px; height: 216px; }
+.ylt-demo-workbench-industry .ylt-overview-content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; width: 896px; }
+
+/* 4.1 标题行（高 28） */
+/* Figma 2:1104：标题 / 所属区域 / 全屏展示（＋更新时间）同一 flex row，gap 16px */
+.ylt-demo-workbench-industry .ylt-overview-title { display: flex; align-items: center; gap: 16px; width: 896px; height: 28px; }
+.ylt-demo-workbench-industry .ylt-overview-title h1 { color: #121212; font-size: 20px; font-weight: 700; line-height: 28px; }
+.ylt-demo-workbench-industry .ylt-region { display: flex; align-items: center; width: 160px; height: 28px; padding: 0 8px; background: #f7f8fa; border-radius: 3px; font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-region-label { color: #515256; }
+.ylt-demo-workbench-industry .ylt-region-value { margin-left: 8px; color: var(--text); }
+.ylt-demo-workbench-industry .ylt-region img { width: 12px; height: 12px; margin-left: auto; transition: transform .18s ease; }
+.ylt-demo-workbench-industry .ylt-region[aria-expanded="true"] img { transform: rotate(180deg); }
+.ylt-demo-workbench-industry .ylt-region-wrap { position: relative; width: 160px; }
+.ylt-demo-workbench-industry .ylt-region-menu { position: absolute; z-index: 12; top: calc(100% + 4px); left: 0; width: 160px; padding: 4px 0; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 4px 12px rgb(0 0 0 / 10%); }
+.ylt-demo-workbench-industry .ylt-region-menu[hidden] { display: none; }
+.ylt-demo-workbench-industry .ylt-region-menu button { display: block; width: 100%; height: 30px; padding: 0 12px; color: var(--text); font-size: 14px; line-height: 22px; text-align: left; }
+.ylt-demo-workbench-industry .ylt-region-menu button:hover { background: #f7f8fa; }
+.ylt-demo-workbench-industry .ylt-region-menu button.selected { background: #e8f3ff; color: var(--blue); }
+.ylt-demo-workbench-industry .ylt-fullscreen { display: flex; align-items: center; gap: 4px; width: 98px; height: 28px; padding: 4px 12px; background: #f7f8fa; border-radius: 3px; color: var(--text); font-size: 14px; font-weight: 500; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-fullscreen img { width: 14px; height: 14px; }
+.ylt-demo-workbench-industry .ylt-updated { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--muted); font-size: 13px; }
+
+/* 4.2 指标卡行 142:7715（896 × 140）＝ 6 × 136×140 + 横向 gap 16 */
+.ylt-demo-workbench-industry .ylt-metric-row { display: flex; gap: 16px; width: 896px; height: 140px; }
+/* 卡片本体不再自绘任何视觉：border / linear-gradient / outline / box-shadow / 伪元素背景全部移除，
+   由 Figma 导出的完整底板 PNG 承担（背景 + 渐变 + 四周描边 + 圆角 + 右上角淡色装饰）。 */
+.ylt-demo-workbench-industry .ylt-metric-card { position: relative; flex: 0 0 136px; width: 136px; height: 140px; border: 0; background: none; }
+/* 底板按 Figma 原始尺寸显示：inset:0 + margin:auto 使其居中，
+   138×142 的底板会向四周各溢出 1px（即 Figma stroke 外缘），原尺寸呈现，不 resize、不裁切、不用 overflow 裁剪 */
+.ylt-demo-workbench-industry .ylt-metric-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: block; pointer-events: none; z-index: 0; }
+.ylt-demo-workbench-industry .tone-blue { --card-color: #2d73fb; }
+.ylt-demo-workbench-industry .tone-green { --card-color: #15b776; }
+.ylt-demo-workbench-industry .tone-orange { --card-color: #ff951b; }
+.ylt-demo-workbench-industry .tone-red { --card-color: #f4514b; }
+.ylt-demo-workbench-industry .ylt-metric-text { position: absolute; z-index: 1; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 14px; width: 112px; }
+/* 卡片标题按最重档处理（Figma 15px / 22px），中英文 fallback 均取最重 */
+.ylt-demo-workbench-industry .ylt-metric-text h3 { color: var(--text); font-size: 15px; font-weight: 700; line-height: 22px; transition: color 180ms ease; }
+/* Hover 卡面：标题沿用该卡数字色。复用 .tone-* 既有的 --card-color（与 01 的 var(--stage)、02 的 var(--tone) 同源），不逐卡写死颜色；
+   数字 .ylt-metric-value 本就用同一变量，hover 时不变。 */
+.ylt-demo-workbench-industry .ylt-metric-card:hover .ylt-metric-text h3 { color: var(--card-color); }
+.ylt-demo-workbench-industry .ylt-metric-value { display: flex; align-items: baseline; gap: 2px; color: var(--card-color); font-size: 20px; font-weight: 700; line-height: 24px; }
+.ylt-demo-workbench-industry .ylt-metric-value span { font-size: 12px; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-metric-deltas { display: flex; flex-direction: column; gap: 6px; }
+.ylt-demo-workbench-industry .ylt-metric-delta { display: flex; align-items: center; justify-content: space-between; }
+.ylt-demo-workbench-industry .ylt-metric-delta > dt { color: #595959; font-size: 12px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-metric-delta > dd { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-metric-delta > dd.up { color: var(--rise); }
+.ylt-demo-workbench-industry .ylt-metric-delta > dd.down { color: var(--fall); }
+/* delta-up.svg 为 #F76560「上涨」色、delta-down.svg 为 #3CC58E「下降」色；
+   两枚 SVG 导出时的三角形朝向与 2:939 参考图相反，此处仅做垂直镜像（不改色、不缩放、不重绘）。 */
+.ylt-demo-workbench-industry .ylt-metric-delta > dd img,
+.ylt-demo-workbench-industry .ylt-landing-delta img { width: 8px; height: 10px; transform: scaleY(-1); }
+
+/* 4.3 招商落地指标 2:1319（896 × 255） */
+.ylt-demo-workbench-industry .ylt-landing { display: flex; flex-direction: column; gap: 12px; width: 896px; }
+.ylt-demo-workbench-industry .ylt-landing-head { display: flex; align-items: center; width: 896px; height: 24px; }
+.ylt-demo-workbench-industry .ylt-landing-head h2 { color: #121212; font-size: 15px; font-weight: 700; line-height: 24px; }
+.ylt-demo-workbench-industry .ylt-tabs { width: 212px; height: 24px; margin-left: auto; padding: 2px; background: #f5f6f8; border-radius: 3px; }
+.ylt-demo-workbench-industry .ylt-tabs button { flex: 1; color: var(--secondary); font-size: 13px; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-tabs button.active { color: var(--text); }
+/* 指标主体 896 × 219；4 行 + 3 条 1px divider 填满 217px 内容盒（行高 53.5，delta 0.5px） */
+.ylt-demo-workbench-industry .ylt-landing-body { display: flex; flex-direction: column; width: 896px; height: 219px; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.ylt-demo-workbench-industry .ylt-landing-divider { flex: 0 0 1px; background: #f0f1f3; }
+/* Figma 2:1331 / 1361 / 1391 / 1421：flex + space-between，按子元素真实内容尺寸布局，无固定列宽 */
+.ylt-demo-workbench-industry .ylt-landing-row { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.ylt-demo-workbench-industry .row-a { --tone: var(--green); }
+.ylt-demo-workbench-industry .row-b { --tone: var(--orange); }
+.ylt-demo-workbench-industry .row-c,
+.ylt-demo-workbench-industry .row-d { --tone: var(--blue); }
+.ylt-demo-workbench-industry .ylt-landing-name { color: var(--text); font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-landing-blocks { display: flex; gap: 6px; }
+.ylt-demo-workbench-industry .ylt-block { width: 18px; height: 18px; overflow: hidden; border: 1px solid var(--tone); border-radius: 2px; background: #fff; }
+.ylt-demo-workbench-industry .ylt-block.full { background: var(--tone); }
+.ylt-demo-workbench-industry .ylt-block.partial span { display: block; width: var(--fill); height: 100%; background: var(--tone); }
+.ylt-demo-workbench-industry .ylt-landing-percent { color: var(--text); font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-landing-target { color: #595959; font-size: 12px; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-landing-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-landing-delta > span:first-child { color: #595959; }
+.ylt-demo-workbench-industry .ylt-landing-delta .up { color: var(--rise); }
+.ylt-demo-workbench-industry .ylt-landing-delta .down { color: var(--fall); }
+.ylt-demo-workbench-industry .ylt-landing-tag { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 56px; height: 22px; border-radius: 3px; font-size: 12px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-landing-tag i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ylt-demo-workbench-industry .tag-ok { background: color-mix(in srgb, var(--green) 12%, #fff); color: var(--green); }
+.ylt-demo-workbench-industry .tag-warn { background: color-mix(in srgb, var(--orange) 12%, #fff); color: var(--orange); }
+
+/* ===== 5. Figma 2:1448 风险表格（928 × 368，padding 16，y=509 = 14 + 495 + 14） ===== */
+.ylt-demo-workbench-industry .ylt-risk { width: 928px; height: 368px; margin-top: 14px; padding: 16px; }
+.ylt-demo-workbench-industry .ylt-risk-inner { display: flex; flex-direction: column; gap: 16px; width: 896px; height: 336px; }
+
+/* 5.1 顶部 Tab 行 2:1450（896 × 36，space-between） */
+.ylt-demo-workbench-industry .ylt-risk-top { display: flex; align-items: center; justify-content: space-between; width: 896px; height: 36px; }
+/* Table Segment（SPEC §A.0-A）：track 宽度由文字自然撑开，button = 文字宽 + 左右 16px。
+   禁止 flex:1 / 平均分栏 / 固定 track 宽度 / 文字换行。 */
+.ylt-demo-workbench-industry .ylt-segmented { width: max-content; height: 36px; padding: 3px; background: #f7f8fa; border-radius: 18px; }
+.ylt-demo-workbench-industry .ylt-segmented > button { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: max-content; height: 30px; padding: 0 16px; white-space: nowrap; color: var(--secondary); font-size: 15px; font-weight: 500; line-height: 24px; }
+.ylt-demo-workbench-industry .ylt-segmented button.active { color: var(--blue); font-weight: 700; }
+.ylt-demo-workbench-industry .ylt-segmented button:hover { color: #2369e8; }
+.ylt-demo-workbench-industry .ylt-risk-more { display: inline-flex; align-items: center; gap: 4px; color: var(--secondary); font-size: 13px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-risk-more img { width: 14px; height: 14px; }
+.ylt-demo-workbench-industry .ylt-risk-more:hover { color: #2369e8; }
+
+/* 5.2 表格 + 分页 2:1461（flex column，gap 16） */
+.ylt-demo-workbench-industry .ylt-risk-table-area { position: relative; display: flex; flex-direction: column; gap: 16px; width: 896px; }
+/* 真实可滚动表格容器：表头 sticky，表体 overflow-y:auto；原生滚动条隐藏，改由 JS 计算的指示条表达 */
+.ylt-demo-workbench-industry .ylt-table-wrap { position: relative; width: 896px; height: 240px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--line); border-radius: 3px; scrollbar-width: none; }
+.ylt-demo-workbench-industry .ylt-table-wrap::-webkit-scrollbar { width: 0; height: 0; }
+.ylt-demo-workbench-industry .ylt-risk-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.ylt-demo-workbench-industry .ylt-risk-table thead th { position: sticky; top: 0; z-index: 2; }
+.ylt-demo-workbench-industry .ylt-risk-table th { height: 40px; padding: 0 16px; background: #f2f3f5; color: var(--text); font-size: 14px; font-weight: 500; line-height: 22px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ylt-demo-workbench-industry .ylt-risk-table td { height: 40px; padding: 0 16px; border-top: 1px solid var(--line); color: var(--text); font-size: 14px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ylt-demo-workbench-industry .ylt-risk-placeholder td { color: var(--muted); }
+.ylt-demo-workbench-industry .ylt-filter-trigger { display: inline-grid; width: 14px; height: 14px; margin-left: 2px; padding: 0; vertical-align: -2px; place-items: center; }
+.ylt-demo-workbench-industry .ylt-filter-trigger img { width: 14px; height: 14px; }
+.ylt-demo-workbench-industry .ylt-filter-trigger:hover { cursor: pointer; }
+
+/* 5.3 纵向 scrollbar 指示：top / height 完全由 scrollTop / scrollHeight / clientHeight 计算，仅在滚动或 hover 时出现 */
+.ylt-demo-workbench-industry .ylt-scroll-indicator { position: absolute; right: 2px; width: 4px; border-radius: 2px; background: #4e5969; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.ylt-demo-workbench-industry .ylt-scroll-indicator.is-visible { opacity: .6; }
+.ylt-demo-workbench-industry .ylt-scroll-indicator.is-hover { opacity: .3; }
+
+/* 5.4 风险等级 Tag：左侧真实 14×14 状态 icon（Figma 2:1495 / 2:1502 / 2:1516 / 2:1523） */
+.ylt-demo-workbench-industry .ylt-level-tag { display: inline-flex; align-items: center; justify-content: center; gap: 2px; padding: 0 10px; border-radius: 11px; font-size: 13px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-level-tag img { width: 14px; height: 14px; }
+.ylt-demo-workbench-industry .level-high { background: #ffeae8; color: #f53f3f; }
+.ylt-demo-workbench-industry .level-medium { background: #fff1e8; color: #ff7d00; }
+.ylt-demo-workbench-industry .level-warning { background: #fff5e8; color: #ffb617; }
+.ylt-demo-workbench-industry .level-info { background: #e8f3ff; color: var(--blue); }
+
+/* 5.5 处置状态 Tag：无左侧 icon，结构与风险等级 Tag 保持真实差异 */
+.ylt-demo-workbench-industry .ylt-status-tag { display: inline-block; padding: 1px 9px; border-radius: 2px; font-size: 13px; }
+.ylt-demo-workbench-industry .status-done { background: #e8fff1; color: #15b776; line-height: 22px; }
+.ylt-demo-workbench-industry .status-doing { background: #e8f3ff; color: var(--blue); line-height: 22px; }
+.ylt-demo-workbench-industry .status-pending { background: #fff7e8; color: #ff7d00; line-height: 20px; }
+.ylt-demo-workbench-industry .status-todo { background: #f2f3f5; color: var(--secondary); line-height: 22px; }
+
+/* 5.6 分页行（896 × 28） */
+.ylt-demo-workbench-industry .ylt-pagination-row { display: flex; align-items: center; width: 896px; height: 28px; }
+.ylt-demo-workbench-industry .ylt-page-total { color: var(--secondary); font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-pagination { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.ylt-demo-workbench-industry .ylt-page-group { display: inline-flex; align-items: center; gap: 8px; }
+.ylt-demo-workbench-industry .ylt-pagination button { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid var(--line); color: var(--text); font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-pagination button:hover:not(:disabled) { color: #2369e8; border-color: #2369e8; }
+.ylt-demo-workbench-industry .ylt-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+/* 页码容器自身也是 flex + gap 8：上一页 / 1 / ••• / … / 50 / 下一页 统一由父级 gap 控制，
+   不用 margin-left 补偿、不用负 margin、不给单个数字单独加 margin。 */
+.ylt-demo-workbench-industry .ylt-page-numbers { display: inline-flex; align-items: center; gap: 8px; }
+/* 普通页码：文本 16 + padding 6×2 + border 1×2 = 30；flex:0 0 auto 保证不 shrink */
+.ylt-demo-workbench-industry .ylt-pagination .ylt-page-number { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 28px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 2px; }
+.ylt-demo-workbench-industry .ylt-pagination .ylt-page-number.active { border-color: var(--blue); color: var(--blue); }
+/* 省略号：与页码同一盒模型但不描边 —— 文本 16 + padding 6×2 = 28，视觉无框、布局完整占位 */
+.ylt-demo-workbench-industry .ylt-page-ellipsis { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 28px; height: 28px; padding: 3px 6px; border: 0; border-radius: 0; background: transparent; color: #c9cdd4; font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-pager-arrow { width: 12px; height: 12px; }
+.ylt-demo-workbench-industry .ylt-page-next .ylt-pager-arrow { transform: rotate(180deg); }
+.ylt-demo-workbench-industry .ylt-page-size { position: relative; display: inline-flex; }
+.ylt-demo-workbench-industry .ylt-page-size-trigger { gap: 2px; padding: 0 10px; }
+.ylt-demo-workbench-industry .ylt-page-size-trigger .ylt-caret { width: 12px; height: 12px; }
+.ylt-demo-workbench-industry .ylt-page-size-menu { position: absolute; z-index: 13; right: 0; bottom: 32px; width: 86px; padding: 4px 0; background: #fff; border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 4px 12px rgb(0 0 0 / 10%); }
+.ylt-demo-workbench-industry .ylt-page-size-menu[hidden] { display: none; }
+.ylt-demo-workbench-industry .ylt-page-size-menu button { display: block; width: 100%; height: 26px; padding: 0 10px; border: 0; color: var(--secondary); text-align: left; }
+.ylt-demo-workbench-industry .ylt-page-size-menu button:hover { color: var(--blue); background: #f7f8fa; }
+.ylt-demo-workbench-industry .ylt-page-jump-group { display: inline-flex; align-items: center; gap: 4px; color: var(--secondary); font-size: 14px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-page-jump { width: 48px; height: 28px; border: 1px solid var(--line); text-align: center; outline: 0; }
+
+/* 5.7 表头筛选浮层（复用 leader 结构，作用域实例） */
+.ylt-demo-workbench-industry .ylt-filter-popover { position: absolute; z-index: 12; width: 168px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--panel-radius); box-shadow: 0 4px 12px rgb(0 0 0 / 10%); color: var(--text); font-size: 13px; }
+.ylt-demo-workbench-industry .ylt-filter-popover[hidden] { display: none; }
+.ylt-demo-workbench-industry .ylt-filter-options { display: grid; gap: 2px; }
+.ylt-demo-workbench-industry .ylt-filter-options label { display: flex; align-items: center; gap: 6px; height: 26px; color: var(--secondary); cursor: pointer; }
+.ylt-demo-workbench-industry .ylt-filter-options input { appearance: none; position: relative; flex: 0 0 12px; width: 12px; height: 12px; margin: 0; border: 1px solid var(--line); border-radius: 2px; background: #fff; }
+.ylt-demo-workbench-industry .ylt-filter-options input:hover { border-color: #c9cdd4; }
+.ylt-demo-workbench-industry .ylt-filter-options input:checked { border-color: var(--blue); background: var(--blue); }
+.ylt-demo-workbench-industry .ylt-filter-options input:checked::after { content: ""; position: absolute; top: 1px; left: 3px; width: 3px; height: 6px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.ylt-demo-workbench-industry .ylt-filter-popover footer { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.ylt-demo-workbench-industry .ylt-filter-popover footer button { width: 100%; padding: 0; color: var(--secondary); line-height: 20px; text-align: center; }
+.ylt-demo-workbench-industry .ylt-filter-popover footer .ylt-filter-confirm { color: var(--blue); }
+.ylt-demo-workbench-industry .ylt-filter-popover footer button:hover { color: #2369e8; }
+
+/* ===== 6. Figma 2:1574 趋势图区（928 × 300，左 457 + gap 14 + 右 457） ===== */
+.ylt-demo-workbench-industry .ylt-trend-grid { display: grid; grid-template-columns: 457px 457px; gap: 14px; width: 928px; height: 300px; margin-top: 14px; }
+.ylt-demo-workbench-industry .ylt-trend-card { width: 457px; height: 300px; padding: 16px; }
+.ylt-demo-workbench-industry .ylt-trend-head { display: flex; align-items: center; width: 425px; height: 28px; }
+.ylt-demo-workbench-industry .ylt-trend-head h2 { color: #121212; font-size: 15px; font-weight: 700; line-height: 28px; }
+.ylt-demo-workbench-industry .ylt-trend-note { display: flex; align-items: center; justify-content: space-between; width: 425px; height: 20px; margin-top: 12px; }
+.ylt-demo-workbench-industry .ylt-trend-desc { color: var(--secondary); font-size: 12px; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-trend-note time { color: var(--muted); font-size: 12px; line-height: 20px; }
+.ylt-demo-workbench-industry .ylt-line-chart { height: 196px; margin-top: 12px; }
+.ylt-demo-workbench-industry .ylt-bar-chart { height: 228px; margin-top: 12px; }
+.ylt-demo-workbench-industry .ylt-line-chart svg,
+.ylt-demo-workbench-industry .ylt-bar-chart svg { width: 100%; height: 100%; overflow: visible; }
+.ylt-demo-workbench-industry .ylt-grid line { stroke: var(--line); stroke-dasharray: 3 3; }
+.ylt-demo-workbench-industry .ylt-grid text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.ylt-demo-workbench-industry .ylt-x-label { fill: var(--muted); font-size: 11px; font-family: inherit; text-anchor: middle; }
+.ylt-demo-workbench-industry .ylt-x-label-start { text-anchor: start; }
+.ylt-demo-workbench-industry .ylt-x-label-end { text-anchor: end; }
+.ylt-demo-workbench-industry .ylt-series { fill: none; stroke: var(--blue); stroke-width: 2px; }
+/* 默认态：6×6 空心圈（白底 + 趋势线色描边）；选中态：白色外环 + 趋势线色内芯，整体放大 */
+/* 折线节点：轻量投影（SVG filter，非 box-shadow），不改变节点尺寸与位置 */
+.ylt-demo-workbench-industry .ylt-point { fill: #fff; stroke: var(--blue); stroke-width: 1; pointer-events: none; filter: drop-shadow(0 1px 2px rgb(45 115 251 / 18%)); transition: r .16s ease-out, fill .16s ease-out, stroke .16s ease-out, stroke-width .16s ease-out, filter .16s ease-out; }
+/* 选中态真实放大：r 3 → 6（直径 6px → 12px），内芯趋势线蓝 + 白色外环，投影略强 */
+.ylt-demo-workbench-industry .ylt-point.is-highlighted { r: 6; fill: var(--blue); stroke: #fff; stroke-width: 2; filter: drop-shadow(0 2px 4px rgb(45 115 251 / 24%)); }
+.ylt-demo-workbench-industry .ylt-trend-guide { stroke: #c9cdd4; stroke-width: 1; pointer-events: none; }
+.ylt-demo-workbench-industry .ylt-bar { fill: var(--blue); }
+/* 产业链发展趋势 · 面积层：与 02 审批处理趋势同构（class + CSS 给 fill，渐变参数保持原样） */
+.ylt-demo-workbench-industry .ylt-area { stroke: none; }
+.ylt-demo-workbench-industry .ylt-area.chain { fill: url(#chain-area); }
+.ylt-demo-workbench-industry .ylt-bar-band { fill: transparent; cursor: crosshair; }
+.ylt-demo-workbench-industry .ylt-bar.is-active { fill: #6297ff; }
+.ylt-demo-workbench-industry .ylt-bar-value { fill: var(--text); font-size: 12px; font-family: inherit; text-anchor: middle; }
+
+/* ===== 7. Figma 2:1876 重点项目表（复用 2:1448 表格 shell） ===== */
+.ylt-demo-workbench-industry .ylt-keyprojects { width: 928px; height: 368px; margin-top: 14px; padding: 16px; }
+/* 重点项目列多且项目名称较长，auto 布局会被内容最小宽度顶开，改用 fixed 布局锁定 Figma 列宽 */
+.ylt-demo-workbench-industry .ylt-keyprojects .ylt-risk-table { table-layout: fixed; border-collapse: collapse; }
+/* 2:1879 切换：按钮宽度跟随文字内容，左右 padding 固定 16px，不换行、不均分 */
+/* .is-wide 已并入 Table Segment 基线（宽度自适应 + 左右 16px），保留类名仅为业务语义 */
+.ylt-demo-workbench-industry .state-normal { background: #e8fff1; color: #15b776; line-height: 22px; }
+.ylt-demo-workbench-industry .state-focus { background: #fff7e8; color: #ff7d00; line-height: 22px; }
+.ylt-demo-workbench-industry .state-lag { background: #ffece8; color: #f53f3f; line-height: 22px; }
+
+/* ===== 8. Figma 2:1992 右侧栏（284，模块 gap 14） ===== */
+.ylt-demo-workbench-industry .ylt-rail .ylt-panel { padding: 16px; margin-bottom: 14px; }
+.ylt-demo-workbench-industry .ylt-rail .ylt-panel:last-child { margin-bottom: 0; }
+.ylt-demo-workbench-industry .ylt-rail-head { display: flex; align-items: center; width: 252px; height: 24px; }
+.ylt-demo-workbench-industry .ylt-rail-head h2 { color: #121212; font-size: 15px; font-weight: 700; line-height: 24px; }
+.ylt-demo-workbench-industry .ylt-rail-more { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--secondary); font-size: 13px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-rail-more img { width: 14px; height: 14px; }
+.ylt-demo-workbench-industry .ylt-rail-more:hover { color: #2369e8; }
+
+/* 8.1 风险督办 2:1993（284 × 290） */
+.ylt-demo-workbench-industry .ylt-supervise { height: 290px; }
+/* 2:1993 Tab 是 underline 型，不是胶囊：容器底部 1px #E5E6EB 为整行分割线，
+   active 蓝色状态线是另外一条独立 indicator（不混成 border-bottom）。 */
+/* 三个按钮固定 84×84×84 填满 252；文字在按钮内水平垂直居中；
+   padding-bottom 6px 是设计稿「文字 → 约 6px → underline」的底部状态间距。 */
+.ylt-demo-workbench-industry .ylt-underline-tabs { position: relative; display: flex; align-items: center; gap: 0; width: 252px; height: 32px; border-bottom: 1px solid var(--line); }
+.ylt-demo-workbench-industry .ylt-underline-tabs button { flex: 0 0 84px; position: relative; display: flex; align-items: center; justify-content: center; width: 84px; height: 32px; padding: 0 0 6px; color: var(--secondary); font-size: 15px; font-weight: 500; line-height: 22px; text-align: center; white-space: nowrap; }
+.ylt-demo-workbench-industry .ylt-underline-tabs button.active { color: var(--blue); font-weight: 700; }
+.ylt-demo-workbench-industry .ylt-underline-tabs button:hover { color: #2369e8; }
+.ylt-demo-workbench-industry .ylt-supervise-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.ylt-demo-workbench-industry .ylt-supervise-item { display: flex; align-items: center; gap: 8px; width: 252px; padding: 7px 8px 7px 12px; border-radius: 4px; }
+.ylt-demo-workbench-industry .item-alert { background: #fff6f6; }
+.ylt-demo-workbench-industry .item-plain { background: #f7f8fa; }
+.ylt-demo-workbench-industry .ylt-supervise-content { flex: 1; min-width: 0; }
+.ylt-demo-workbench-industry .ylt-supervise-item b { display: block; color: var(--text); font-size: 14px; font-weight: 500; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ylt-demo-workbench-industry .ylt-supervise-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--secondary); font-size: 12px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-supervise-meta i { width: 1px; height: 10px; background: var(--line); }
+.ylt-demo-workbench-industry .ylt-supervise-remain-alert { color: #f4514b; }
+.ylt-demo-workbench-industry .ylt-supervise-item > img { flex: none; width: 14px; height: 14px; }
+.ylt-demo-workbench-industry .ylt-supervise-item:hover { cursor: pointer; filter: brightness(.98); }
+
+/* 8.2 快捷操作 2:2030（284 × 230） */
+.ylt-demo-workbench-industry .ylt-quick { height: 230px; }
+/* 2:2030 高度推导：16 + 24(标题行) + 10(间隔) + 2×82 + 16 = 230 —— 两行之间无行间距 */
+.ylt-demo-workbench-industry .ylt-quick-grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 0 6px; margin-top: 10px; }
+.ylt-demo-workbench-industry .ylt-quick-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 80px; height: 82px; padding: 10px 0; border-radius: 4px; color: var(--text); font-size: 13px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-quick-grid button:hover { background: #f6f9ff; }
+.ylt-demo-workbench-industry .ylt-quick-grid i { display: grid; place-items: center; width: 36px; height: 36px; background: #f0f3f9; border-radius: 4px; }
+.ylt-demo-workbench-industry .ylt-quick-grid i img { width: 20px; height: 20px; object-fit: contain; }
+
+/* 8.3 最新业务动态 2:2086（284 × 524，条目自然撑高，不统一 item-height） */
+.ylt-demo-workbench-industry .ylt-dynamic { height: 524px; }
+/* 2:2086 最新业务动态：无左侧圆点；第一行「标题 206 + 右侧有色 Tag」，第二行「业务类型左 / 时间右」 */
+/* 2:2086 列表：自然撑开的纵向结构，剩余空间在 item 之间分配，末条下方不再留大块空白 */
+.ylt-demo-workbench-industry .ylt-dynamic { display: flex; flex-direction: column; }
+.ylt-demo-workbench-industry .ylt-dynamic-list { display: flex; flex-direction: column; gap: 8px; justify-content: space-between; width: 252px; margin-top: 16px; flex: 1; }
+.ylt-demo-workbench-industry .ylt-dynamic-item { width: 252px; cursor: pointer; }
+.ylt-demo-workbench-industry .ylt-dynamic-row { display: flex; align-items: flex-start; gap: 8px; }
+.ylt-demo-workbench-industry .ylt-dynamic-title { width: 206px; color: var(--text); font-size: 14px; font-weight: 500; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-dynamic-item:hover .ylt-dynamic-title { color: #2369e8; }
+.ylt-demo-workbench-industry .ylt-dynamic-tag { flex: none; padding: 0 6px; border-radius: 2px; font-size: 13px; line-height: 22px; }
+.ylt-demo-workbench-industry .tag-alert { background: #ffe8e8; color: #f52d2d; }
+.ylt-demo-workbench-industry .tag-blue { background: #e8f3ff; color: var(--blue); }
+.ylt-demo-workbench-industry .ylt-dynamic-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-dynamic-meta time { color: var(--muted); font-size: 13px; line-height: 18px; }
+.ylt-demo-workbench-industry .ylt-dynamic-divider { flex: none; width: 252px; height: 1px; background: var(--line); }
+
+/* ===== 9. Tooltip（复用 leader 已验证结构） ===== */
+.ylt-demo-workbench-industry .ylt-tooltip { position: fixed; z-index: 20; min-width: 120px; padding: 12px 14px; color: var(--secondary); background: #fff; border: 1px solid #f0f1f3; border-radius: var(--panel-radius); box-shadow: 0 4px 14px rgb(0 0 0 / 12%); font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease; }
+.ylt-demo-workbench-industry .ylt-tooltip.visible { opacity: 1; transform: translateY(0); }
+.ylt-demo-workbench-industry .ylt-tooltip b { display: block; color: var(--text); font-size: 13px; line-height: 22px; }
+.ylt-demo-workbench-industry .ylt-tooltip span { display: block; line-height: 22px; }
+
+/* ===== 10. 滑动指示：胶囊 Segment thumb + underline Tab indicator =====
+   两者共用同一套机制：track 内一个独立元素，按目标 button 的 offsetLeft / offsetWidth
+   更新 --segment-x / --segment-width（或 --underline-x / --underline-width），
+   只用 transform + width 过渡，不重建 DOM、不逐按钮切背景。 */
+.ylt-demo-workbench-industry .ylt-segment { position: relative; display: flex; align-items: center; }
+.ylt-demo-workbench-industry .ylt-segment > button { position: relative; z-index: 1; background: transparent; }
+.ylt-demo-workbench-industry .ylt-segment-thumb { position: absolute; left: 0; width: var(--segment-width, 0px); transform: translateX(var(--segment-x, 0px)); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 8%); pointer-events: none; }
+.ylt-demo-workbench-industry .segment-lg .ylt-segment-thumb { top: 3px; bottom: 3px; border-radius: 15px; }
+.ylt-demo-workbench-industry .segment-sm .ylt-segment-thumb { top: 2px; bottom: 2px; border-radius: 2px; }
+/* 独立 indicator（不是 border-bottom）：显式高度、贴容器底、宽度跟随 tab、切换平滑滑动 */
+.ylt-demo-workbench-industry .ylt-underline-indicator { position: absolute; bottom: -1px; left: 0; width: var(--underline-width, 0px); transform: translateX(var(--underline-x, 0px)); height: 3px; border-radius: 2px; background: var(--blue); pointer-events: none; }
+/* 首次定位不带过渡，避免初始从 0 滑入；is-ready 由 JS 在定位后加入 */
+.ylt-demo-workbench-industry .ylt-segment.is-ready .ylt-segment-thumb,
+.ylt-demo-workbench-industry .ylt-underline-tabs.is-ready .ylt-underline-indicator { transition: transform .2s cubic-bezier(.2, .8, .2, 1), width .2s cubic-bezier(.2, .8, .2, 1); }
+.ylt-demo-workbench-industry .ylt-segment > button,
+.ylt-demo-workbench-industry .ylt-underline-tabs > button { transition: color .2s cubic-bezier(.2, .8, .2, 1); }
+
+/* 2:1578 产业链发展趋势筛选：回归 Figma —— 灰底 track + 白色滑动 active thumb，
+   active 不放大、不蓝底、不蓝色 border、不额外 scale */
+.ylt-demo-workbench-industry .ylt-tabs.chain-tabs { background: #f7f8fa; }
+
+/* ===== Showcase Mode（index.html?mode=showcase）=====
+   只做一件事：隐藏 Sidebar 并释放其 200px 横向占用。
+   Header 保留；Main 左移；Rail 同步左移并保持 Full Mode 中 Main↔Rail 的 14px 间距。
+   不改动 Main / Rail / 卡片 / 表格 / 图表宽度，不重排业务内容。 */
+.ylt-demo-workbench-industry .ylt-shell.is-showcase { width: calc(1440px - var(--shell-sidebar-w)); }
+.ylt-demo-workbench-industry .ylt-shell.is-showcase .ylt-sidebar { display: none; }
+.ylt-demo-workbench-industry .ylt-shell.is-showcase .ylt-main { margin-left: 0; }
+.ylt-demo-workbench-industry .ylt-shell.is-showcase .ylt-rail { left: calc(var(--shell-main-w) + var(--shell-rail-gap)); }
+/* Showcase 进场统一：三个工作台一致表现为「从右向左滑入 + 180ms 淡入」。
+   本页位移已由 §3.2 的 .ylt-sidebar/.ylt-main/.ylt-rail 180ms 过渡承担（Main 左移 200px、Rail 左移 200px）；
+   这里补 180ms 淡入，与位移同一条时间线。@keyframes 只声明 opacity，
+   不触碰 fitCanvas() 写入 .ylt-shell 的 inline transform: scale()。
+   全部限定 .is-showcase：Full Mode 不加载该类，规则永不匹配。 */
+.ylt-demo-workbench-industry .ylt-shell.is-showcase { animation: ylt-showcase-enter 180ms ease both; }
+@keyframes ylt-showcase-enter { from { opacity: 0; } to { opacity: 1; } }

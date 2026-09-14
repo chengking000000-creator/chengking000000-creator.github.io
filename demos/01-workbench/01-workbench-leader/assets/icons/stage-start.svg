@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Union" d="M5.5 1C6.05228 1 6.5 1.44772 6.5 2V3.5H12.5C12.6353 3.5 12.7691 3.52777 12.8936 3.58105L16.2041 5H19.5C20.6046 5 21.5 5.89542 21.5 7V15.5C21.5 16.6046 20.6046 17.5 19.5 17.5H16C15.8647 17.5 15.7309 17.4722 15.6064 17.4189L12.2959 16H6.5V20.5625H7.5C8.05228 20.5625 8.5 21.0102 8.5 21.5625C8.5 22.1148 8.05228 22.5625 7.5 22.5625H3.5C2.94772 22.5625 2.5 22.1148 2.5 21.5625C2.5 21.0102 2.94772 20.5625 3.5 20.5625H4.5V2C4.5 1.44772 4.94772 1 5.5 1Z" fill="white"/>
+<path id="Vector" d="M13 8.5V12.5" stroke="#FFA53E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M9 9.5V11.5" stroke="#FFA53E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M16.9375 9.5V11.5" stroke="#FFA53E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

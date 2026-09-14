@@ -1,0 +1,202 @@
+/* 04 Workbench Showcase
+   全站唯一设计坐标系：1920 × 3384。
+   内部所有几何（底图 / 角色图 / 切换按钮 / Workbench Frame）一律写死设计坐标，
+   浏览器尺寸变化只由 app.js 对 .showcase-canvas 做整体 transform: scale()。 */
+
+:root {
+  --canvas-w: 1920px;
+  --canvas-h: 3384px;
+  --brand: #2d73fb;
+  /* 取自 showcase-base@2x.png 实测主背景像素 rgb(244,245,247)：
+     Frame 内未被工作台内容覆盖的区域继续呈现作品集底图的浅灰，而非白色。 */
+  --showcase-bg: #f4f5f7;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+}
+
+/* 外层只负责承载被缩放后的画布高度，不参与任何内部排版 */
+.showcase-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.showcase-canvas {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  transform-origin: top left;
+}
+
+/* ===== 1. 公共底图：z-index 最低 ===== */
+.base-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* 2x 源图 3840×6768 → 按 1x 设计尺寸 1920×3384 呈现；不裁切、不拉伸 */
+.showcase-base {
+  display: block;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+}
+
+/* ===== 2. 角色分析层：三张共用同一 Geometry（100 / 2013 / 658×661） ===== */
+.role-analysis-layer {
+  position: absolute;
+  left: 100px;
+  top: 2013px;
+  width: 658px;
+  height: 661px;
+  z-index: 2;
+}
+
+.role-analysis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 658px;
+  height: 661px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* 淡出时先播完 180ms 再置 hidden，避免瞬间消失 */
+  transition: opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+.role-analysis.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 180ms ease, visibility 0s linear 0s;
+}
+
+/* ===== 3. 角色切换按钮：真实 DOM button ===== */
+.role-switcher {
+  position: absolute;
+  left: 1137px;
+  top: 1828px;
+  width: 438px;
+  height: 45px;
+  padding: 3px;
+  background: #fff;
+  border-radius: 50px;
+  display: flex;
+  z-index: 3;
+}
+
+.role-switcher button {
+  flex: 0 0 144px;
+  width: 144px;
+  height: 39px;
+  margin: 0;
+  border: 0;
+  border-radius: 40px;
+  background: transparent;
+  color: #4e5969;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  /* 三个角色文字统一最高字重；selected 与 default 的差异只由颜色 / 背景表达 */
+  font-weight: 700;
+  padding: 4px 16px;
+  cursor: pointer;
+  /* 禁黑闪（对齐 01/02/03 既有规范）：UA 默认 -webkit-tap-highlight-color: rgba(0,0,0,.18)，
+     按下即叠一层半透明黑。本页此前未重置，实测 computed 就是该默认值。 */
+  -webkit-tap-highlight-color: transparent;
+  /* 连点 / 长按按钮时文字不被选中，避免出现选区高亮 */
+  user-select: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* 禁黑闪（对齐 01/02/03 既有规范）：UA :focus-visible 的 outline:auto 实测 outlineColor = rgb(16,16,16) 近黑。
+   这里清掉默认 outline，键盘可达性改由下方蓝色 focus-visible 环承担。 */
+.role-switcher button:focus { outline: none; }
+.role-switcher button:focus-visible { outline: 2px solid rgb(45 115 251 / 45%); outline-offset: 2px; }
+
+/* Hover：仅非选中项文字变蓝，不加背景，不与 active 的浅蓝底冲突 */
+.role-switcher button:not(.is-active):hover {
+  color: var(--brand);
+}
+
+.role-switcher button.is-active {
+  background: #eef4ff;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ===== 4. Workbench Frame：尺寸恒定，不随角色变化 ===== */
+.workbench-frame {
+  position: absolute;
+  left: 791px;
+  top: 1916px;
+  width: 1129px;
+  height: 1303px;
+  box-sizing: border-box;
+  border: 10px solid #212a38;
+  border-radius: 20px 0 0 20px;
+  background: var(--showcase-bg);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.workbench-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 双 iframe 滑动容器：内部帧一律绝对定位叠放，横向位置只由 transform 表达 */
+.interactive-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* iframe 只允许填满 content box，绝不覆盖 10px 边框。
+   双帧方案下两张同尺寸帧叠放：current 在 translateX(0)，next 先停在右侧屏外。
+   transform 不改变布局盒，屏外帧的 clientWidth 仍是 1109，
+   因此工作台自身 fitCanvas() 的缩放基准不受影响（不会出现屏外帧缩放错算）。 */
+.workbench-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: translateX(0);
+  will-change: transform;
+}
+
+/* 待入场（右侧屏外） / 已退场（左侧屏外）：只改 transform，不参与 layout */
+.workbench-iframe.is-next { transform: translateX(100%); }
+.workbench-iframe.is-leaving { transform: translateX(-100%); }
+
+/* 过渡只在真正切换期间开启（.is-sliding），避免新帧插入首帧被动画、也避免收尾时多跑一次 */
+.interactive-layer.is-sliding .workbench-iframe {
+  transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.workbench-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #86909c;
+  font-size: 16px;
+}
+
+/* display:flex 会盖掉 [hidden] 的 UA display:none，导致 error-state 变成
+   一块铺满 Frame 的透明层挡住 iframe 的指针事件。必须显式复位。 */
+.workbench-error[hidden] {
+  display: none;
+}

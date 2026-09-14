@@ -1,0 +1,40 @@
+<svg width="21" height="22" viewBox="0 0 21 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="21" height="22" fill="#1E1E1E"/>
+<g id="&#229;&#183;&#165;&#228;&#189;&#156;&#229;&#143;&#176;-&#233;&#162;&#134;&#229;&#175;&#188;&#230;&#159;&#165;&#231;&#156;&#139;&#229;&#145;&#152;-&#233;&#171;&#152;&#228;&#191;&#157;&#231;&#156;&#159;-&#229;&#133;&#168;&#229;&#177;&#149;&#231;&#164;&#186;-&#230;&#148;&#185;&#231;&#137;&#136;-&#230;&#160;&#183;&#229;&#188;&#143;&#228;&#186;&#140;">
+<rect width="1440" height="1446" transform="translate(-1360 -472)" fill="#F5F6F7"/>
+<g id="Frame 1142816361">
+<g id="Frame 1142816097">
+<g id="col">
+<rect x="-218" y="-68" width="284" height="148.003" rx="6" fill="white"/>
+<g id="col_2">
+<g id="grid">
+<g id="col_3">
+<g id="row">
+<rect x="-8" y="-8" width="36" height="36" rx="4" fill="#F0F3F9"/>
+<g id="&#233;&#161;&#185;&#231;&#155;&#174;&#228;&#184;&#173;&#229;&#191;&#131;">
+<path id="Union" fill-rule="evenodd" clip-rule="evenodd" d="M14.583 1.33301C14.7991 1.33301 15.0051 1.42727 15.1475 1.58984L18.0645 4.92383C18.2285 5.11161 18.2798 5.35717 18.2285 5.58301C18.2415 5.66453 18.25 5.74784 18.25 5.83301V16.667C18.2498 17.5412 17.5412 18.2498 16.667 18.25H3.33301C2.45881 18.2498 1.75018 17.5412 1.75 16.667V5.83301C1.75002 5.7479 1.75756 5.66448 1.77051 5.58301C1.71931 5.35723 1.77158 5.11155 1.93555 4.92383L4.85254 1.58984L4.9082 1.53223C5.04596 1.40527 5.22771 1.33301 5.41699 1.33301H14.583ZM4.51855 4.25H15.4814L14.2422 2.83398H5.75781L4.51855 4.25Z" fill="url(#paint0_linear_0_1)"/>
+<g id="Vector">
+<path d="M7 10H13H7Z" fill="#2D73FB"/>
+<path d="M7 10H13" stroke="white" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle id="Ellipse 686" cx="15.7458" cy="16.0242" r="4.5" fill="#75A3FE" stroke="#F0F3F9"/>
+<g id="Vector_2">
+<path d="M13.7458 16.0244H17.7458H13.7458Z" fill="#2D73FB"/>
+<path d="M13.7458 16.0244H17.7458" stroke="white" stroke-opacity="0.9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="10" y1="1.33301" x2="10" y2="15.5067" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3977F0"/>
+<stop offset="1" stop-color="#79A7FF"/>
+</linearGradient>
+</defs>
+</svg>
