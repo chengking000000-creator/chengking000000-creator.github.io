@@ -53,9 +53,13 @@
   let autoplayTimer = null;
   let paused = false;
 
-  /* 只缩放整张设计画布，内部元素一律不做二次响应式 */
+  /* 只缩放整张设计画布，内部元素一律不做二次响应式。
+     缩放基准恒为 1920 设计宽，双向等比：窄于 1920 缩小，宽于 1920 放大（不再封顶为 1）。
+     画布高度同步写回 3384 × scale，保证外层占位高度与实际渲染高度一致。 */
   const fitCanvas = () => {
-    const scale = Math.min(1, viewport.clientWidth / DESIGN_WIDTH);
+    const width = viewport.clientWidth;
+    if (!width) return;                     // 未布局 / 隐藏时，不写入 0 高度
+    const scale = width / DESIGN_WIDTH;     // 1366→0.711，1920→1，2160→1.125，2560→1.333
     canvas.style.transform = `scale(${scale})`;
     viewport.style.height = `${DESIGN_HEIGHT * scale}px`;
   };
